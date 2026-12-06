@@ -1,6 +1,5 @@
 # 12 — Operations
 
-
 - **API drift is the main risk:** Claude's usage schema changes
   unpredictably (window keys are already codenames). Parse errors carry
   shape diagnostics — use them to update `usage.ts` mappings.
@@ -29,6 +28,14 @@ pnpm typecheck && pnpm lint && pnpm test && pnpm build
 `claude-usage-v{2,3}.{zip,xpi,crx}` — referenced by the Makefile,
 `scripts/install*.sh`, and `packages/landing` downloads page. Rename all
 three together or installs break.
+
+`cli-claude-companion-<target-triple>[.exe]` — Rust CLI binaries built by
+the `cli-build` matrix and shipped in the same `latest` release; referenced
+by `scripts/install.sh --cli`, `RELEASE.md`, and the landing downloads page.
+The `/v1/messages` Anthropic endpoint is translated to Chat Completions
+upstream in `crates/claude-companion-core/src/anthropic.rs` — it always
+buffers upstream replies (non-streaming) and re-emits Anthropic SSE, so
+failover/benching stays identical to `/v1/chat/completions`.
 
 ## Debugging
 

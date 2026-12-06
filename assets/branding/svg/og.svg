@@ -27,7 +27,7 @@
   <!-- Main -->
   <g font-family="Arial, Helvetica, sans-serif" fill="#E6E8ED">
     <text x="490" y="190" font-size="16" letter-spacing="3" fill="#7D8492">USAGE WIDGET</text>
-    <text x="484" y="280" font-size="76" font-weight="700" letter-spacing="-4">companion.claude.ai</text>
+    <text x="484" y="280" font-size="76" font-weight="700" letter-spacing="-4">Claude Companion</text>
     <text x="490" y="350" font-size="23" fill="#B0B5C0">Live Claude usage on</text>
     <text x="490" y="386" font-size="23" fill="#B0B5C0">claude.ai — 5-hour</text>
     <text x="490" y="422" font-size="23" fill="#B0B5C0">session and weekly limits.</text>

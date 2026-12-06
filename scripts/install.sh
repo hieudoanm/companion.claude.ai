@@ -5,6 +5,7 @@ BASE_URL="https://github.com/hieudoanm/companion.claude.ai/releases/latest/downl
 
 # Release asset names (produced by CI from the Makefile output):
 #   claude-usage-v{2,3}.{zip,xpi,crx}
+#   cli-claude-companion-<target-triple>[.exe]
 ZIP_V3="$BASE_URL/claude-usage-v3.zip"
 XPI_V3="$BASE_URL/claude-usage-v3.xpi"
 ZIP_V2="$BASE_URL/claude-usage-v2.zip"
@@ -18,7 +19,7 @@ die()   { error "$*"; exit 1; }
 
 usage() {
   cat <<'EOF'
-Usage: install.sh [--chrome|--firefox|--legacy|--all] [DEST]
+Usage: install.sh [--chrome|--firefox|--legacy|--cli|--all] [DEST]
 
   --chrome     Download and unpack the MV3 extension
                (v3/claude-usage.zip) for
@@ -26,10 +27,12 @@ Usage: install.sh [--chrome|--firefox|--legacy|--all] [DEST]
   --firefox    Download the MV3 extension (.xpi) for Firefox ≥ 109
   --legacy     Download the MV2 extension (.zip) for older browsers
                without Manifest V3 support
+  --cli        Download the claude-companion CLI binary for this
+               OS/arch and install it to DEST (default ~/.local/bin)
   --all        Install both --chrome and --firefox
 
-DEST is the extension directory for --chrome/--legacy, or the download
-directory for --firefox.
+DEST is the extension directory for --chrome/--legacy, the download
+directory for --firefox, or the binary directory for --cli.
 EOF
   exit "${1:-0}"
 }
@@ -43,6 +46,7 @@ for arg in "$@"; do
     --chrome)  MODE=chrome; INSTALL_ALL=0 ;;
     --firefox) MODE=firefox; INSTALL_ALL=0 ;;
     --legacy)  MODE=legacy; INSTALL_ALL=0 ;;
+    --cli)     MODE=cli; INSTALL_ALL=0 ;;
     --all)     INSTALL_ALL=1 ;;
     -h|--help) usage 0 ;;
     --*)       die "Unknown flag: $arg" ;;
@@ -117,6 +121,50 @@ Next steps (legacy Chromium browsers):
 EOF
 }
 
+# --- claude-companion CLI ----------------------------------------------------
+cli_asset() {
+  case "$(uname -s)" in
+    Darwin)
+      case "$(uname -m)" in
+        arm64)  echo "cli-claude-companion-aarch64-apple-darwin" ;;
+        x86_64) echo "cli-claude-companion-x86_64-apple-darwin" ;;
+        *)      return 1 ;;
+      esac ;;
+    Linux)
+      case "$(uname -m)" in
+        x86_64) echo "cli-claude-companion-x86_64-unknown-linux-gnu" ;;
+        *)      return 1 ;;
+      esac ;;
+    *) return 1 ;;
+  esac
+}
+
+install_cli() {
+  local asset
+  asset="$(cli_asset)" || die "No prebuilt CLI for $(uname -s) $(uname -m) — \
+download manually from ${BASE_URL}/ or build from source (crates/claude-companion-cli)."
+  local dir="$DEST"
+  [ -z "$dir" ] && dir="$HOME/.local/bin"
+  mkdir -p "$dir"
+  local tmp
+  tmp="$(mktemp -d)"
+  trap 'rm -rf "$tmp"' EXIT
+  download "$BASE_URL/$asset" "$tmp/claude-companion"
+  install -m 0755 "$tmp/claude-companion" "$dir/claude-companion"
+  log "Installed $dir/claude-companion"
+  case ":$PATH:" in
+    *":$dir:"*) ;;
+    *) warn "$dir is not on PATH — add it or invoke $dir/claude-companion directly" ;;
+  esac
+  cat <<EOF
+
+Next steps:
+  1. claude-companion keys add <provider> <api-key>   # e.g. groq, google
+  2. claude-companion serve                            # proxy on :8787
+  3. claude-companion setup --agent claude-code        # or --agent opencode
+EOF
+}
+
 # --- Dispatch ---------------------------------------------------------------
 if [[ "$INSTALL_ALL" -eq 1 ]]; then
   install_chrome
@@ -126,5 +174,6 @@ else
     chrome)  install_chrome ;;
     firefox) install_firefox ;;
     legacy)  install_legacy ;;
+    cli)     install_cli ;;
   esac
 fi

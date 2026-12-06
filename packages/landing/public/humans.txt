@@ -1,4 +1,4 @@
 /* TEAM */
-Project: companion.claude.ai — Claude Usage Widget
+Project: Claude Companion — Claude Usage Widget
 Site: https://hieudoanm.github.io/companion.claude.ai/
 Source: https://github.com/hieudoanm/companion.claude.ai

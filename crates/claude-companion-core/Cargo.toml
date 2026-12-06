@@ -1,0 +1,24 @@
+[package]
+name = "claude-companion-core"
+description = "Core library for claude-companion — free LLM provider registry, key store, and OpenAI-compatible routing"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[dependencies]
+axum.workspace = true
+bytes.workspace = true
+dirs.workspace = true
+futures-util.workspace = true
+reqwest.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+url.workspace = true
+
+[dev-dependencies]
+tower = { version = "=0.5.3", features = ["util"] }

@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for helping companion.claude.ai tools —. The repo is a pnpm + Turborepo
+Thanks for helping with Claude Companion. The repo is a pnpm + Turborepo
 monorepo: a browser extension (`packages/extensions/browsers`) and a
 static-export landing page (`packages/landing`).
 

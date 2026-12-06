@@ -1,4 +1,4 @@
-# companion.claude.ai tools — Product Specification
+# Claude Companion tools — Product Specification
 
 Product strategy · Functional requirements · Architecture · Data model ·
 Delivery roadmap
@@ -68,6 +68,7 @@ See [`01-requirements.md`](01-requirements.md).
 | ------------------------------ | ---------------------------------------------------- |
 | `packages/extensions/browsers` | MV2+MV3 extension: background, content widget, popup |
 | `packages/landing`             | Next.js static site → GitHub Pages                   |
+| `crates/`                      | `claude-companion` Rust CLI — local LLM proxy        |
 
 ## 7. Technical architecture
 
@@ -77,7 +78,9 @@ See [`04-architecture.md`](04-architecture.md) .
 
 Extension implemented with multi-org fallback, envelope unwrapping, field
 aliases, detailed parse diagnostics, and a graceful free-account notice;
-32 tests pass; landing site deployed.
+32 tests pass; landing site deployed. The `claude-companion` Rust CLI
+(local OpenAI + Anthropic Messages proxy for free-tier providers, with
+OpenCode and Claude Code setup generators) lives in `crates/`.
 
 ## 9. Non-functional requirements
 

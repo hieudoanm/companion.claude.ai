@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>claude-companion — usage</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding: 2rem 1rem 4rem;
+        font:
+          14px/1.5 ui-monospace,
+          SFMono-Regular,
+          Menlo,
+          Consolas,
+          monospace;
+        background: #0f1115;
+        color: #e6e6e6;
+      }
+      main {
+        max-width: 60rem;
+        margin: 0 auto;
+      }
+      h1 {
+        font-size: 1.1rem;
+        font-weight: 600;
+        margin: 0 0 0.25rem;
+      }
+      h2 {
+        font-size: 0.85rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: #8b93a7;
+        margin: 2rem 0 0.75rem;
+      }
+      .sub {
+        color: #8b93a7;
+        font-size: 0.8rem;
+        margin-bottom: 1.5rem;
+      }
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+        gap: 0.75rem;
+      }
+      .card {
+        background: #171a21;
+        border: 1px solid #262b36;
+        border-radius: 0.5rem;
+        padding: 0.9rem 1rem;
+      }
+      .card .label {
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        letter-spacing: 0.07em;
+        color: #8b93a7;
+      }
+      .card .value {
+        font-size: 1.5rem;
+        font-weight: 600;
+        margin-top: 0.2rem;
+      }
+      .card .value small {
+        font-size: 0.8rem;
+        font-weight: 400;
+        color: #8b93a7;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.82rem;
+      }
+      th,
+      td {
+        text-align: left;
+        padding: 0.45rem 0.6rem;
+        border-bottom: 1px solid #262b36;
+      }
+      th {
+        font-size: 0.7rem;
+        text-transform: uppercase;
+        letter-spacing: 0.07em;
+        color: #8b93a7;
+        font-weight: 600;
+      }
+      td.num,
+      th.num {
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+      }
+      .bar {
+        height: 0.45rem;
+        background: #262b36;
+        border-radius: 0.3rem;
+        overflow: hidden;
+        margin-top: 0.3rem;
+        min-width: 8rem;
+      }
+      .bar > div {
+        height: 100%;
+        background: #4f8cff;
+        border-radius: 0.3rem;
+      }
+      .bar.over > div {
+        background: #e5534b;
+      }
+      .muted {
+        color: #8b93a7;
+      }
+      .err {
+        color: #e5534b;
+      }
+      a {
+        color: #7aa5ff;
+      }
+      .empty {
+        color: #8b93a7;
+        padding: 1rem 0;
+      }
+      #updated {
+        font-size: 0.75rem;
+        color: #5c6472;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>claude-companion — usage</h1>
+      <div class="sub">
+        local proxy ledger · <a href="/v1/usage">/v1/usage</a> (JSON) ·
+        <span id="updated"></span>
+      </div>
+
+      <div class="cards" id="cards"></div>
+
+      <h2>By provider</h2>
+      <table id="providers">
+        <thead>
+          <tr>
+            <th>provider</th>
+            <th class="num">requests</th>
+            <th class="num">total tokens</th>
+            <th class="num">today</th>
+            <th class="num">this month</th>
+            <th>quota</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+
+      <h2>Top models</h2>
+      <table id="models">
+        <thead>
+          <tr>
+            <th>model</th>
+            <th class="num">requests</th>
+            <th class="num">tokens</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+
+      <h2>Recent requests</h2>
+      <table id="recent">
+        <thead>
+          <tr>
+            <th>time (UTC)</th>
+            <th>provider</th>
+            <th>model</th>
+            <th class="num">tokens</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </main>
+    <script>
+      const fmt = (n) =>
+        n == null
+          ? '—'
+          : n >= 1e6
+            ? (n / 1e6).toFixed(1) + 'M'
+            : n >= 1e3
+              ? (n / 1e3).toFixed(1) + 'k'
+              : String(n);
+      const fmtFull = (n) => (n == null ? '—' : n.toLocaleString('en-US'));
+      const esc = (s) =>
+        String(s).replace(
+          /[&<>"]/g,
+          (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]
+        );
+
+      async function load() {
+        const res = await fetch('/v1/usage');
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      }
+
+      function render(s) {
+        document.getElementById('updated').textContent =
+          'updated ' +
+          new Date(s.generated_at * 1000).toISOString().slice(11, 19) +
+          ' UTC';
+
+        const cards = [
+          ['today', s.today.total_tokens, s.today.requests + ' req'],
+          ['this month', s.month.total_tokens, s.month.requests + ' req'],
+          ['all time', s.totals.total_tokens, s.totals.requests + ' req'],
+          ['ledger records', s.ledger_records, '']
+        ];
+        document.getElementById('cards').innerHTML = cards
+          .map(
+            ([l, v, sub]) =>
+              `<div class="card"><div class="label">${l}</div><div class="value">${fmt(v)}${sub ? ` <small>${sub}</small>` : ''}</div></div>`
+          )
+          .join('');
+
+        const ptb = document.querySelector('#providers tbody');
+        ptb.innerHTML = s.providers.length
+          ? s.providers
+              .map((p) => {
+                const caps = [];
+                if (p.daily_cap != null)
+                  caps.push([
+                    'day',
+                    p.daily_tokens_used,
+                    p.daily_cap,
+                    p.daily_remaining
+                  ]);
+                if (p.monthly_cap != null)
+                  caps.push([
+                    'month',
+                    p.monthly_tokens_used,
+                    p.monthly_cap,
+                    p.monthly_remaining
+                  ]);
+                const capHtml = caps
+                  .map(([label, used, cap, rem]) => {
+                    const pct = Math.min(100, cap ? (used / cap) * 100 : 0);
+                    const over = rem === 0;
+                    return `<div class="bar${over ? ' over' : ''}"><div style="width:${pct}%"></div></div>
+              <div class="muted" style="font-size:.72rem">${label} ${fmt(used)}/${fmt(cap)}${rem != null ? ` · ${fmt(rem)} left` : ''}</div>`;
+                  })
+                  .join('');
+                return `<tr><td>${esc(p.provider)}</td><td class="num">${p.totals.requests}</td>
+      <td class="num">${fmtFull(p.totals.total_tokens)}</td>
+      <td class="num">${fmt(p.daily_tokens_used)}</td><td class="num">${fmt(p.monthly_tokens_used)}</td>
+      <td>${capHtml || '<span class="muted">—</span>'}</td></tr>`;
+              })
+              .join('')
+          : '<tr><td colspan="6" class="empty">No requests recorded yet.</td></tr>';
+
+        const mtb = document.querySelector('#models tbody');
+        mtb.innerHTML = s.models.length
+          ? s.models
+              .map(
+                (m) =>
+                  `<tr><td>${esc(m.model)}</td><td class="num">${m.totals.requests}</td><td class="num">${fmtFull(m.totals.total_tokens)}</td></tr>`
+              )
+              .join('')
+          : '<tr><td colspan="3" class="empty">—</td></tr>';
+
+        const rtb = document.querySelector('#recent tbody');
+        rtb.innerHTML = (s.recent || []).length
+          ? s.recent
+              .map(
+                (r) =>
+                  `<tr><td class="muted">${new Date(r.ts * 1000).toISOString().slice(5, 19).replace('T', ' ')}</td>
+     <td>${esc(r.provider)}</td><td>${esc(r.model)}${r.stream ? ' <span class="muted">(stream)</span>' : ''}</td>
+     <td class="num">${r.total_tokens == null ? '—' : fmtFull(r.total_tokens)}</td>
+     <td class="muted">${r.key_label ? esc(r.key_label) : ''}</td></tr>`
+              )
+              .join('')
+          : '<tr><td colspan="5" class="empty">—</td></tr>';
+      }
+
+      load()
+        .then(render)
+        .catch((e) => {
+          document.querySelector('main').innerHTML =
+            `<p class="err">Failed to load usage: ${esc(e.message)}</p>`;
+        });
+      setInterval(
+        () =>
+          load()
+            .then(render)
+            .catch(() => {}),
+        30000
+      );
+    </script>
+  </body>
+</html>

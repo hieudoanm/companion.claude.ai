@@ -1,4 +1,4 @@
-# companion.claude.ai
+# Claude Companion
 
 > Claude Usage Widget — a free, open-source browser extension (MIT) that shows your Claude plan usage (5-hour session and weekly windows) in a floating widget on claude.ai. Manifest V2 (Firefox) and V3 (Chromium) builds.
 

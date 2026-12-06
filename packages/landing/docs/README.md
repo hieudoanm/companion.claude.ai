@@ -3,9 +3,9 @@ title: Documentation
 order: 0
 ---
 
-# companion.claude.ai documentation
+# Claude Companion documentation
 
-`companion.claude.ai` is **Claude Usage Widget** — a free, open-source browser
+Claude Companion is **Claude Usage Widget** — a free, open-source browser
 extension that shows your Claude plan usage (the 5-hour session and weekly
 windows) in a floating widget on claude.ai.
 

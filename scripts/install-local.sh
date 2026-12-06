@@ -23,7 +23,7 @@ die()   { error "$*"; exit 1; }
 
 usage() {
   cat <<'EOF'
-Usage: install-local.sh [--chrome|--firefox|--legacy|--all] [DEST]
+Usage: install-local.sh [--chrome|--firefox|--legacy|--cli|--all] [DEST]
 
   --chrome     Build the MV3 extension and unpack
                download/v3/claude-usage.zip for
@@ -32,10 +32,12 @@ Usage: install-local.sh [--chrome|--firefox|--legacy|--all] [DEST]
                download/v3/claude-usage.xpi for Firefox ≥ 109
   --legacy     Build the MV2 extension and unpack
                download/v2/claude-usage.zip for older browsers
+  --cli        Build the claude-companion CLI (cargo release) and
+               install it to DEST (default ~/.local/bin)
   --all        Build and install both --chrome and --firefox
 
-DEST is the extension directory for --chrome/--legacy, or the download
-directory for --firefox.
+DEST is the extension directory for --chrome/--legacy, the download
+directory for --firefox, or the binary directory for --cli.
 EOF
   exit "${1:-0}"
 }
@@ -49,6 +51,7 @@ for arg in "$@"; do
     --chrome)  MODE=chrome; INSTALL_ALL=0 ;;
     --firefox) MODE=firefox; INSTALL_ALL=0 ;;
     --legacy)  MODE=legacy; INSTALL_ALL=0 ;;
+    --cli)     MODE=cli; INSTALL_ALL=0 ;;
     --all)     INSTALL_ALL=1 ;;
     -h|--help) usage 0 ;;
     --*)       die "Unknown flag: $arg" ;;
@@ -131,6 +134,36 @@ Next steps (legacy Chromium browsers):
 EOF
 }
 
+# --- claude-companion CLI (build from source) ---------------------------------
+build_cli() {
+  command -v cargo >/dev/null 2>&1 || die "cargo not found; install the Rust toolchain"
+  log "Building claude-companion CLI (cargo build --release)"
+  (cd "$REPO_ROOT" && cargo build --release -p claude-companion-cli)
+  local bin="$REPO_ROOT/target/release/claude-companion"
+  [[ -f "$bin" ]] || die "Expected $bin after cargo build"
+}
+
+install_cli() {
+  build_cli
+  local dir="$DEST"
+  [ -z "$dir" ] && dir="$HOME/.local/bin"
+  mkdir -p "$dir"
+  install -m 0755 "$REPO_ROOT/target/release/claude-companion" \
+    "$dir/claude-companion"
+  log "Installed $dir/claude-companion"
+  case ":$PATH:" in
+    *":$dir:"*) ;;
+    *) warn "$dir is not on PATH — add it or invoke $dir/claude-companion directly" ;;
+  esac
+  cat <<EOF
+
+Next steps:
+  1. claude-companion keys add <provider> <api-key>   # e.g. groq, google
+  2. claude-companion serve                            # proxy on :8787
+  3. claude-companion setup --agent claude-code        # or --agent opencode
+EOF
+}
+
 # --- Dispatch ---------------------------------------------------------------
 if [[ "$INSTALL_ALL" -eq 1 ]]; then
   install_chrome
@@ -140,5 +173,6 @@ else
     chrome)  install_chrome ;;
     firefox) install_firefox ;;
     legacy)  install_legacy ;;
+    cli)     install_cli ;;
   esac
 fi
