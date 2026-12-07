@@ -1,8 +1,11 @@
 # AGENTS.md — crates/claude-companion-cli (`claude-companion`)
 
 The `claude-companion` binary (clap): `serve`, `keys`, `models`, `providers`,
-`setup` (alias `opencode`), `doctor`, `usage`, `quota`, `tui` (ratatui chat client over the
+`setup` (alias `opencode`), `doctor`, `system` (hw specs + which embedded open
+models fit), `usage`, `quota`, `tui` (ratatui chat client over the
 in-process router — `src/tui/`). Thin CLI layer over `claude-companion-core`.
+`models --local` lists the static open-weight list embedded in core
+(`open_models.rs` + `open_models.json`).
 
 ## Commands
 

@@ -36,6 +36,8 @@ enum Commands {
     Setup(cli::SetupArgs),
     /// Check local setup: keys, catalog, agent wiring.
     Doctor,
+    /// Show hardware specs and which local open models fit this machine.
+    System,
     /// Show token usage totals (today / month / all time, per provider).
     Usage(cli::UsageArgs),
     /// Manage per-provider token caps shown next to usage.
@@ -61,6 +63,7 @@ async fn main() -> anyhow::Result<()> {
         Commands::Providers => cli::providers(),
         Commands::Setup(args) => cli::setup(args).await,
         Commands::Doctor => cli::doctor().await,
+        Commands::System => cli::system(),
         Commands::Usage(args) => cli::usage(args),
         Commands::Quota(args) => cli::quota(args),
         Commands::Tui(args) => cli::tui(args).await,
@@ -141,6 +144,14 @@ mod tests {
         assert!(matches!(
             parse(&["claude-companion", "doctor"]),
             Commands::Doctor
+        ));
+        assert!(matches!(
+            parse(&["claude-companion", "system"]),
+            Commands::System
+        ));
+        assert!(matches!(
+            parse(&["claude-companion", "models", "--local"]),
+            Commands::Models(a) if a.local
         ));
         assert!(matches!(
             parse(&["claude-companion", "usage", "--json"]),

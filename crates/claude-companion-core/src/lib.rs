@@ -5,6 +5,7 @@ pub mod agents;
 pub mod anthropic;
 pub mod catalog;
 pub mod keys;
+pub mod open_models;
 pub mod paths;
 pub mod providers;
 pub mod responses;

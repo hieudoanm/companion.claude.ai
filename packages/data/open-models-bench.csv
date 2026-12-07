@@ -1,0 +1,36 @@
+model_display,open_model_id,model_org,agent,resolved_pct,date,reasoning_effort,instance_cost_usd
+MiniMax M2.5,MiniMaxAI/MiniMax-M2.5,Minimax,mini-SWE-agent,75.8,2026-02-17,high,0.0733
+GLM 5,zai-org/GLM-5,Z-AI,mini-SWE-agent,72.8,2026-02-17,high,0.5344
+Kimi K2,moonshotai/Kimi-K2-Instruct-0905,Moonshot AI,Lingxi v1.5,71.2,2025-10-14,,
+Kimi K2.5,moonshotai/Kimi-K2.5,Moonshot AI,mini-SWE-agent,70.8,2026-02-17,high,0.1466
+DeepSeek V3.2,deepseek-ai/DeepSeek-V3.2,DeepSeek,mini-SWE-agent,70.0,2026-02-17,high,0.4478
+Qwen3-Coder-480B-A35B-Instruct,Qwen/Qwen3-Coder-480B-A35B-Instruct,Qwen,OpenHands,69.6,2025-08-05,,
+GLM-4.6,zai-org/GLM-4.6,Z.ai,Undisclosed,68.2,2025-09-30,,
+Kimi K2,moonshotai/Kimi-K2-Instruct,Moonshot AI,OpenHands,65.4,2025-07-16,,
+GLM-4.5,zai-org/GLM-4.5,Z.ai,Undisclosed,64.2,2025-07-28,,
+Kimi K2 Thinking,moonshotai/Kimi-K2-Thinking,Moonshot AI,mini-SWE-agent,63.4,2025-12-10,,0.4383
+MiniMax M2,MiniMaxAI/MiniMax-M2,Minimax,mini-SWE-agent,61.0,2025-11-24,,0.4283
+Qwen3-Coder-30B-A3B-Instruct,Qwen/Qwen3-Coder-30B-A3B-Instruct,Qwen,EntroPO + R2E,60.4,2025-09-01,,
+DeepSeek V3.2 Reasoner,deepseek-ai/DeepSeek-V3.2,DeepSeek,mini-SWE-agent,60.0,2025-12-01,,0.0281
+TTS(Bo16),agentica-org/DeepSWE-Preview,Agentica,DeepSWE-Preview,58.8,2025-06-29,,
+Devstral Small (2512),mistralai/Devstral-Small-2-24B-Instruct-2512,Mistral,mini-SWE-agent,56.4,2025-12-09,,
+Qwen3-Coder 480B/A35B Instruct,Qwen/Qwen3-Coder-480B-A35B-Instruct,Qwen,mini-SWE-agent,55.4,2025-08-02,,0.2479
+GLM 4.6,zai-org/GLM-4.6,Z.ai,mini-SWE-agent,55.4,2025-12-01,,0.0966
+GLM 4.5,zai-org/GLM-4.5,Z.ai,mini-SWE-agent,54.2,2025-08-22,,0.2972
+Devstral (2512),mistralai/Devstral-2-123B-Instruct-2512,Mistral,mini-SWE-agent,53.8,2025-12-09,,
+Kimi K2 Instruct,moonshotai/Kimi-K2-Instruct,Moonshot AI,CodeSweep - SWE-agent,53.4,2025-08-04,,
+Qwen3-Coder-30B-A3B-Instruct,Qwen/Qwen3-Coder-30B-A3B-Instruct,Qwen,EntroPO + R2E,52.2,2025-09-01,,
+Qwen3-Coder-30B-A3B-Instruct,Qwen/Qwen3-Coder-30B-A3B-Instruct,Qwen,OpenHands,51.6,2025-08-05,,
+TTS(Bo8),,Qwen,Skywork-SWE-32B,47.0,2025-06-16,,
+DevStral Small 2505,mistralai/Devstral-Small-2505,Mistral,OpenHands,46.8,2025-05-20,,
+Co-PatcheR,,Co-PatcheR,PatchPilot,46.0,2025-05-28,,
+Kimi K2 Instruct,moonshotai/Kimi-K2-Instruct,Moonshot AI,mini-SWE-agent,43.8,2025-08-07,,0.5316
+DeepSWE-Preview,agentica-org/DeepSWE-Preview,Agentica,R2E-Gym,42.2,2025-06-29,,
+DeepSeek V3 0324,deepseek-ai/DeepSeek-V3-0324,DeepSeek,SWE-Exp,42.0,2025-08-06,,
+SWE-agent-LM-32B,SWE-bench/SWE-agent-LM-32B,Qwen,SWE-agent,40.2,2025-05-11,,
+Qwen2.5 Coder 32B Instruct,Qwen/Qwen2.5-Coder-32B-Instruct,Qwen,Skywork-SWE-32B,38.0,2025-06-16,,
+DevStral Small 2507,mistralai/Devstral-Small-2507,Mistral,SWE-agent,38.0,2025-07-25,,
+Qwen2.5 (7B + 72B),internlm/SWE-Fixer-Retriever-7B;internlm/SWE-Fixer-Editor-72B,InternLM,SWE-Fixer,32.8,2025-03-06,,
+gpt-oss-120b,openai/gpt-oss-120b,OpenAI,mini-SWE-agent,26.0,2025-08-07,,0.0571
+MCTS Refine 7B,MCTS-Refine/MCTS-Refine-7B,MCTS-Refine,MCTS-Refine-7B,23.2,2025-06-27,,
+Qwen2.5-Coder 32B Instruct,Qwen/Qwen2.5-Coder-32B-Instruct,Qwen,mini-SWE-agent,9.0,2025-08-03,,0.0681

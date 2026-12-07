@@ -3,7 +3,7 @@ use clap::{Args, Subcommand};
 use claude_companion_core::{
     agents::{claude_code, codex, open_code as opencode},
     keys::{KeyStoreError, Store},
-    paths, providers,
+    open_models, paths, providers,
     types::ModelEntry,
     usage,
 };
@@ -69,6 +69,9 @@ pub struct ModelsArgs {
     /// Only list models for one provider.
     #[arg(long)]
     pub provider: Option<String>,
+    /// List the built-in free open-weight models (local Ollama/LM Studio).
+    #[arg(long)]
+    pub local: bool,
 }
 
 #[derive(Args)]
@@ -270,6 +273,14 @@ async fn reqwest_get(
 }
 
 pub async fn models(args: ModelsArgs) -> Result<()> {
+    if args.local {
+        print_open_models(open_models::all());
+        println!(
+            "\n{} open model(s) — run locally with `ollama run <id>`",
+            open_models::all().len()
+        );
+        return Ok(());
+    }
     paths::ensure_data_dir()?;
     let state = crate::shared_state().await?;
     let store = state.store.read().await;
@@ -401,6 +412,145 @@ pub fn quota(args: QuotaArgs) -> Result<()> {
             println!("quota removed for {pid}");
         }
     }
+    Ok(())
+}
+
+/// RAM tiers for grouping the open-model list, in GiB.
+const RAM_BUCKETS_GB: [u64; 8] = [4, 8, 16, 32, 64, 128, 256, 512];
+
+fn ram_bucket(min_ram_gb: u64) -> usize {
+    RAM_BUCKETS_GB
+        .iter()
+        .position(|&cap| min_ram_gb <= cap)
+        .unwrap_or(RAM_BUCKETS_GB.len())
+}
+
+fn print_open_models(models: &[open_models::OpenModel]) {
+    if models.is_empty() {
+        return;
+    }
+    let id_w = models.iter().map(|m| m.id.len()).max().unwrap_or(0);
+    let labels = RAM_BUCKETS_GB
+        .iter()
+        .map(|&cap| format!("under {cap} GiB"))
+        .chain(std::iter::once("over 512 GiB".to_string()));
+    for (b, label) in labels.enumerate() {
+        let mut group: Vec<_> = models
+            .iter()
+            .filter(|m| ram_bucket(u64::from(m.min_ram_gb)) == b)
+            .collect();
+        // Rank by SWE-bench score; unscored models (0.0) sink to the bottom.
+        // Stable sort keeps the min_ram/id order within equal scores.
+        group.sort_by(|a, b| {
+            b.bench_score()
+                .partial_cmp(&a.bench_score())
+                .unwrap_or(std::cmp::Ordering::Equal)
+        });
+        if group.is_empty() {
+            continue;
+        }
+        println!("\n{label}:");
+        for m in group {
+            let score = m.bench_score();
+            let swe = if score > 0.0 {
+                format!("{score:.1}")
+            } else {
+                "-".to_string()
+            };
+            println!(
+                "  {:<id_w$} {:>3}B  needs {}GiB  ctx={:<7} swe={}",
+                m.id,
+                m.params_b,
+                m.min_ram_gb,
+                m.context,
+                swe,
+                id_w = id_w
+            );
+        }
+    }
+}
+
+/// Total physical RAM in GiB, best-effort per OS.
+fn total_ram_gb() -> Option<u64> {
+    #[cfg(target_os = "macos")]
+    {
+        let out = Command::new("sysctl")
+            .args(["-n", "hw.memsize"])
+            .output()
+            .ok()?;
+        let bytes: u64 = String::from_utf8_lossy(&out.stdout).trim().parse().ok()?;
+        return Some(bytes / (1024 * 1024 * 1024));
+    }
+    #[cfg(target_os = "linux")]
+    {
+        let text = std::fs::read_to_string("/proc/meminfo").ok()?;
+        let kb: u64 = text
+            .lines()
+            .find_map(|l| l.strip_prefix("MemTotal:"))?
+            .split_whitespace()
+            .nth(1)?
+            .parse()
+            .ok()?;
+        return Some(kb / (1024 * 1024));
+    }
+    #[cfg(target_os = "windows")]
+    {
+        let out = Command::new("powershell")
+            .args([
+                "-NoProfile",
+                "-Command",
+                "(Get-CimInstance Win32_ComputerSystem).TotalPhysicalMemory",
+            ])
+            .output()
+            .ok()?;
+        let bytes: u64 = String::from_utf8_lossy(&out.stdout).trim().parse().ok()?;
+        return Some(bytes / (1024 * 1024 * 1024));
+    }
+    #[allow(unreachable_code)]
+    None
+}
+
+/// `claude-companion system` — hardware specs plus which built-in open
+/// models fit in this machine's RAM.
+pub fn system() -> Result<()> {
+    let cores = std::thread::available_parallelism()
+        .map(|n| n.get())
+        .unwrap_or(0);
+    let ram_gb = total_ram_gb();
+    println!("system:");
+    println!(
+        "  os:   {} {}",
+        std::env::consts::OS,
+        std::env::consts::ARCH
+    );
+    println!("  cpu:  {cores} logical core(s)");
+    println!(
+        "  ram:  {}",
+        ram_gb
+            .map(|g| format!("{g} GiB"))
+            .unwrap_or_else(|| "unknown".into())
+    );
+
+    let models = open_models::all();
+    match ram_gb {
+        Some(gb) => {
+            let fits: Vec<_> = models.iter().filter(|m| m.fits(gb)).cloned().collect();
+            let skipped = models.len() - fits.len();
+            println!(
+                "\n{} of {} open model(s) fit in {gb} GiB RAM:",
+                fits.len(),
+                models.len()
+            );
+            print_open_models(&fits);
+            if skipped > 0 {
+                println!("\n{skipped} model(s) need more RAM — full list: `claude-companion models --local`");
+            }
+        }
+        None => {
+            println!("\nRAM unknown — full open model list: `claude-companion models --local`");
+        }
+    }
+    println!("run locally with `ollama run <id>` — served through the ollama-local provider.");
     Ok(())
 }
 
