@@ -91,13 +91,16 @@ pub struct QuotaArgs {
 pub enum QuotaCommand {
     /// List configured per-provider token caps.
     List,
-    /// Set caps: `claude-companion quota set groq --daily-tokens 100000 --monthly-tokens 1000000`
+    /// Set caps: `claude-companion quota set groq --daily-tokens 100000 --monthly-tokens 1000000 --rpm 30`
     Set {
         provider: String,
         #[arg(long)]
         daily_tokens: Option<u64>,
         #[arg(long)]
         monthly_tokens: Option<u64>,
+        /// Local requests-per-minute cap (sliding 60s window).
+        #[arg(long)]
+        rpm: Option<u32>,
     },
     /// Remove a provider's caps.
     Remove { provider: String },
@@ -355,15 +358,19 @@ pub fn quota(args: QuotaArgs) -> Result<()> {
                         c.saturating_sub(used)
                     );
                 }
+                if let Some(rpm) = q.requests_per_minute {
+                    println!("  rate:    {rpm} req/min (local cap)");
+                }
             }
         }
         QuotaCommand::Set {
             provider,
             daily_tokens,
             monthly_tokens,
+            rpm,
         } => {
-            if daily_tokens.is_none() && monthly_tokens.is_none() {
-                bail!("pass --daily-tokens and/or --monthly-tokens");
+            if daily_tokens.is_none() && monthly_tokens.is_none() && rpm.is_none() {
+                bail!("pass --daily-tokens, --monthly-tokens, and/or --rpm");
             }
             let pid = providers::ProviderId::parse(&provider)
                 .with_context(|| format!("unknown provider '{provider}'"))?
@@ -375,6 +382,9 @@ pub fn quota(args: QuotaArgs) -> Result<()> {
             }
             if let Some(m) = monthly_tokens {
                 entry.monthly_tokens = Some(m);
+            }
+            if let Some(r) = rpm {
+                entry.requests_per_minute = Some(r);
             }
             usage::save_quotas(&quotas)?;
             println!("quota set for {pid}");

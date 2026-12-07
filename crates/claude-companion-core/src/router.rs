@@ -6,10 +6,10 @@
 use crate::catalog::{Catalog, Credential};
 use crate::keys::Store;
 use crate::providers::{self, ProviderDef};
-use crate::types::ChatCompletionRequest;
+use crate::types::{ChatCompletionRequest, EmbeddingsRequest};
 use futures_util::Stream;
 use serde_json::Value;
-use std::collections::HashMap;
+use std::collections::{HashMap, VecDeque};
 use std::pin::Pin;
 use std::sync::Mutex;
 use std::time::{Duration, Instant};
@@ -49,6 +49,9 @@ pub struct Router {
     http: reqwest::Client,
     catalog: crate::catalog::SharedCatalog,
     benches: Mutex<HashMap<String, Bench>>,
+    /// provider id -> request timestamps in the last 60s, for the local
+    /// `requests_per_minute` quota (`quota set <provider> --rpm N`).
+    rate_windows: Mutex<HashMap<String, VecDeque<Instant>>>,
 }
 
 impl Router {
@@ -57,7 +60,36 @@ impl Router {
             http: reqwest::Client::new(),
             catalog,
             benches: Mutex::new(HashMap::new()),
+            rate_windows: Mutex::new(HashMap::new()),
         }
+    }
+
+    /// provider id -> rpm cap from quotas.json (empty when unset).
+    fn rate_limits(&self) -> HashMap<String, u32> {
+        crate::usage::load_quotas()
+            .into_iter()
+            .filter_map(|(pid, q)| q.requests_per_minute.map(|rpm| (pid, rpm)))
+            .collect()
+    }
+
+    /// Record a request attempt against the provider's sliding window.
+    /// Returns false when the provider's `requests_per_minute` quota is
+    /// already exhausted — the candidate should be skipped, not benched.
+    fn allow_request(&self, provider: &str, limit: Option<u32>) -> bool {
+        let Some(limit) = limit else {
+            return true;
+        };
+        let mut map = self.rate_windows.lock().unwrap();
+        let window = map.entry(provider.to_string()).or_default();
+        let cutoff = Instant::now() - Duration::from_secs(60);
+        while window.front().is_some_and(|t| *t < cutoff) {
+            window.pop_front();
+        }
+        if window.len() >= limit as usize {
+            return false;
+        }
+        window.push_back(Instant::now());
+        true
     }
 
     fn bench_key(cred: &Credential) -> String {
@@ -153,8 +185,13 @@ impl Router {
             });
         }
 
+        let limits = self.rate_limits();
         let mut last_err = String::new();
         for (def, cred, upstream_model) in &candidates {
+            if !self.allow_request(def.id.as_str(), limits.get(def.id.as_str()).copied()) {
+                last_err = format!("{}: local requests/minute quota reached", def.id.as_str());
+                continue;
+            }
             match self.attempt(def, cred, upstream_model, req).await {
                 Ok(reply) => {
                     self.unbench(cred);
@@ -235,7 +272,7 @@ impl Router {
         for (k, v) in def.extra_headers {
             rb = rb.header(*k, *v);
         }
-        // Keyless providers (e.g. Pollinations seed tier) get no auth header.
+        // Keyless providers (none currently registered) get no auth header.
         if !cred.key.is_empty() {
             rb = rb.bearer_auth(&cred.key);
         }
@@ -279,6 +316,116 @@ impl Router {
             let truncated: String = text.chars().take(500).collect();
             let err = AttemptError::from_status(status, retry_after, truncated);
             Err(err)
+        }
+    }
+    /// `POST /v1/embeddings` — same candidate/failover loop as chat, but
+    /// posts to the provider's `/embeddings` endpoint. Embeddings never
+    /// stream, so replies are always JSON.
+    pub async fn embeddings(
+        &self,
+        store: &Store,
+        req: &EmbeddingsRequest,
+    ) -> Result<UpstreamReply, RouterError> {
+        let candidates = self.candidates(store, &req.model).await;
+        if candidates.is_empty() {
+            let any_provider = !self.catalog.providers_for(&req.model).await.is_empty();
+            return Err(if any_provider {
+                RouterError::NoCredentials(req.model.clone())
+            } else {
+                RouterError::ModelNotFound(req.model.clone())
+            });
+        }
+
+        let limits = self.rate_limits();
+        let mut last_err = String::new();
+        for (def, cred, upstream_model) in &candidates {
+            if !self.allow_request(def.id.as_str(), limits.get(def.id.as_str()).copied()) {
+                last_err = format!("{}: local requests/minute quota reached", def.id.as_str());
+                continue;
+            }
+            match self
+                .attempt_embeddings(def, cred, upstream_model, req)
+                .await
+            {
+                Ok(reply) => {
+                    self.unbench(cred);
+                    if let UpstreamReply::Json { status, body } = &reply {
+                        crate::usage::record(crate::usage::record_for(
+                            def.id.as_str(),
+                            &req.model,
+                            upstream_model,
+                            cred.label.as_deref(),
+                            false,
+                            *status,
+                            Some(body),
+                        ));
+                    }
+                    return Ok(reply);
+                }
+                Err(AttemptError::Fatal(status, body)) => {
+                    last_err = format!("{}: HTTP {} {}", def.id.as_str(), status, body);
+                }
+                Err(AttemptError::Retryable(status, body)) => {
+                    last_err = format!("{}: HTTP {} {}", def.id.as_str(), status, body);
+                    let cooldown = if status == 429 {
+                        Duration::from_secs(60)
+                    } else {
+                        Duration::from_secs(30)
+                    };
+                    self.bench(cred, cooldown, format!("HTTP {status}"));
+                }
+                Err(AttemptError::Transport(e)) => {
+                    last_err = format!("{}: {e}", def.id.as_str());
+                    self.bench(cred, Duration::from_secs(30), "transport");
+                }
+            }
+        }
+        Err(RouterError::AllFailed(last_err))
+    }
+
+    async fn attempt_embeddings(
+        &self,
+        def: &ProviderDef,
+        cred: &Credential,
+        upstream_model: &str,
+        req: &EmbeddingsRequest,
+    ) -> Result<UpstreamReply, AttemptError> {
+        let url = format!("{}/embeddings", def.base_url.trim_end_matches('/'));
+
+        let mut body =
+            serde_json::to_value(req).map_err(|e| AttemptError::Fatal(0, e.to_string()))?;
+        if let Some(obj) = body.as_object_mut() {
+            obj.insert("model".into(), Value::from(upstream_model));
+        }
+
+        let mut rb = self
+            .http
+            .post(&url)
+            .timeout(def.timeout)
+            .header("Content-Type", "application/json");
+        for (k, v) in def.extra_headers {
+            rb = rb.header(*k, *v);
+        }
+        if !cred.key.is_empty() {
+            rb = rb.bearer_auth(&cred.key);
+        }
+        let res = rb
+            .json(&body)
+            .send()
+            .await
+            .map_err(|e| AttemptError::Transport(e.to_string()))?;
+
+        let status = res.status().as_u16();
+        if res.status().is_success() {
+            let json: Value = res
+                .json()
+                .await
+                .map_err(|e| AttemptError::Transport(e.to_string()))?;
+            Ok(UpstreamReply::Json { status, body: json })
+        } else {
+            let text = res.text().await.unwrap_or_default();
+            let truncated: String = text.chars().take(500).collect();
+            Err(AttemptError::from_status(status, None, truncated))
         }
     }
 }
@@ -546,9 +693,9 @@ mod tests {
     }
 
     #[tokio::test]
-    async fn candidates_skip_benched_and_include_keyless() {
+    async fn candidates_skip_benched() {
         let cat = StdArc::new(crate::catalog::Catalog::new());
-        // Catalog knows "m" is served by groq and pollinations (keyless).
+        // Catalog knows "m" is served by groq and pollinations.
         {
             let mut inner = cat.inner.write().await;
             *inner = vec![crate::types::ModelEntry {
@@ -574,19 +721,20 @@ mod tests {
         }
         let router = Router::new(cat);
 
-        // Store has one groq key.
+        // Store has one key per provider — no provider is keyless now.
         let dir = std::env::temp_dir().join(format!("ft-router-{}", std::process::id()));
         let mut store = Store::load_from(&dir.join("keys.json")).unwrap();
         store.add(ProviderId::Groq, "gsk-x", None);
+        store.add(ProviderId::Pollinations, "pk-x", None);
 
         let cands = router.candidates(&store, "m").await;
-        // groq cred + keyless pollinations candidate.
+        // groq cred + pollinations cred.
         assert_eq!(cands.len(), 2);
         assert!(cands
             .iter()
             .any(|(_, c, _)| c.provider == ProviderId::Pollinations));
 
-        // Bench the groq credential -> only the keyless candidate remains.
+        // Bench the groq credential -> only the pollinations candidate remains.
         let groq_cred = cands
             .iter()
             .find(|(_, c, _)| c.provider == ProviderId::Groq)
@@ -596,6 +744,75 @@ mod tests {
         let cands = router.candidates(&store, "m").await;
         assert_eq!(cands.len(), 1);
         assert_eq!(cands[0].1.provider, ProviderId::Pollinations);
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn rate_window_limits_and_resets() {
+        let router = Router::new(StdArc::new(crate::catalog::Catalog::new()));
+        // No quota -> always allowed.
+        assert!(router.allow_request("groq", None));
+        // rpm=2: two allowed, third rejected (and does not consume a slot).
+        assert!(router.allow_request("groq", Some(2)));
+        assert!(router.allow_request("groq", Some(2)));
+        assert!(!router.allow_request("groq", Some(2)));
+        // A different provider has its own window.
+        assert!(router.allow_request("cerebras", Some(1)));
+        assert!(!router.allow_request("cerebras", Some(1)));
+    }
+
+    #[tokio::test]
+    async fn attempt_embeddings_rewrites_model() {
+        let app = AxumRouter::new().route(
+            "/embeddings",
+            post(|Json(v): Json<Value>| async move { Json(v) }),
+        );
+        let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let addr = listener.local_addr().unwrap();
+        tokio::spawn(async move { axum::serve(listener, app).await.unwrap() });
+        let url: &'static str = Box::leak(format!("http://{addr}").into_boxed_str());
+
+        let router = Router::new(StdArc::new(crate::catalog::Catalog::new()));
+        let cred = Credential {
+            provider: ProviderId::Groq,
+            key: "k".into(),
+            label: None,
+            store_id: None,
+        };
+        let req = EmbeddingsRequest {
+            model: "local-model".into(),
+            extra: [("input".to_string(), Value::from("hello"))]
+                .into_iter()
+                .collect(),
+        };
+        let reply = router
+            .attempt_embeddings(&test_def(url), &cred, "upstream-embed", &req)
+            .await
+            .unwrap();
+        match reply {
+            UpstreamReply::Json { body, .. } => {
+                assert_eq!(body["model"], Value::from("upstream-embed"));
+                assert_eq!(body["input"], Value::from("hello"));
+            }
+            _ => panic!("expected json reply"),
+        }
+    }
+
+    #[tokio::test]
+    async fn embeddings_unknown_model_errors() {
+        let cat = StdArc::new(crate::catalog::Catalog::new());
+        let router = Router::new(cat);
+        let dir = std::env::temp_dir().join(format!("ft-router-e2-{}", std::process::id()));
+        let store = Store::load_from(&dir.join("keys.json")).unwrap();
+        let req = EmbeddingsRequest {
+            model: "no-such-embed".into(),
+            extra: Default::default(),
+        };
+        let err = match router.embeddings(&store, &req).await {
+            Err(e) => e,
+            Ok(_) => panic!("expected error"),
+        };
+        assert!(matches!(err, RouterError::ModelNotFound(_)));
         let _ = std::fs::remove_dir_all(&dir);
     }
 

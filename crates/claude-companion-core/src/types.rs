@@ -30,6 +30,15 @@ pub struct ChatCompletionRequest {
     pub extra: Map<String, Value>,
 }
 
+/// `POST /v1/embeddings` — OpenAI embeddings request. `input`,
+/// `encoding_format`, `dimensions`, etc. pass through `extra` untouched.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct EmbeddingsRequest {
+    pub model: String,
+    #[serde(flatten)]
+    pub extra: Map<String, Value>,
+}
+
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct ModelEntry {
     pub id: String,

@@ -5,12 +5,15 @@ registry of OpenAI-compatible providers), `keys.rs` (JSON key store, 0600),
 `catalog.rs` (union of upstream `/models`, 15-min disk cache), `router.rs`
 (failover across credentials, in-memory benches), `server.rs` (axum
 `/v1/models`, `/v1/chat/completions`, `/v1/messages` Anthropic API,
-`/v1/responses` OpenAI Responses API, `/health`), `anthropic.rs` +
+`/v1/responses` OpenAI Responses API, `/v1/embeddings`, `/health`),
+`anthropic.rs` +
 `responses.rs` (API ⇄ Chat Completions translation + SSE), `agents/`
 (`open-code.rs` — opencode.json + auth.json generation;
 `claude-code.rs` — ~/.claude/settings.json env generation; `codex.rs` —
 $CODEX_HOME/config.toml managed block + .env key), `paths.rs`
-(XDG dirs), `types.rs`, `usage.rs` (JSONL ledger + quotas), `dashboard.html`.
+(XDG dirs), `types.rs`, `usage.rs` (JSONL ledger + quotas incl. per-provider
+`requests_per_minute` enforced by the router's sliding window),
+`dashboard.html`.
 
 ## Commands
 

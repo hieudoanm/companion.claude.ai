@@ -45,6 +45,11 @@ pub struct Quota {
     pub daily_tokens: Option<u64>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub monthly_tokens: Option<u64>,
+    /// Local requests-per-minute cap enforced by the router (sliding
+    /// 60s window per provider). Not an upstream guarantee — set it below
+    /// the provider's real limit to stay safe.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub requests_per_minute: Option<u32>,
 }
 
 /// provider id -> quota. Stored at `config_dir()/quotas.json`.
@@ -449,6 +454,7 @@ mod tests {
             Quota {
                 daily_tokens: Some(1000),
                 monthly_tokens: Some(10_000),
+                requests_per_minute: None,
             },
         );
         let s = summarize(&records, &quotas);
@@ -475,6 +481,7 @@ mod tests {
             Quota {
                 daily_tokens: Some(500),
                 monthly_tokens: None,
+                requests_per_minute: None,
             },
         );
         save_quotas_to(&path, &q).unwrap();

@@ -7,7 +7,7 @@ use crate::catalog::SharedCatalog;
 use crate::keys::Store;
 use crate::responses::{self, ResponsesRequest};
 use crate::router::{Router, RouterError, UpstreamReply};
-use crate::types::{ChatCompletionRequest, ErrorResponse, ModelsResponse};
+use crate::types::{ChatCompletionRequest, EmbeddingsRequest, ErrorResponse, ModelsResponse};
 use axum::{
     body::Body,
     extract::State,
@@ -35,6 +35,7 @@ pub fn build_router(state: AppState) -> AxumRouter {
         .route("/v1/messages", post(messages))
         .route("/v1/messages/count_tokens", post(count_tokens))
         .route("/v1/responses", post(create_response))
+        .route("/v1/embeddings", post(embeddings))
         .route("/v1/usage", get(usage_json))
         .route("/usage", get(usage_dashboard))
         .route("/health", get(health))
@@ -334,6 +335,36 @@ async fn create_response(
             }
         }
         Err(e) => map_router_error_responses(e),
+    }
+}
+
+/// `POST /v1/embeddings` — OpenAI embeddings passthrough with the same
+/// provider failover as chat completions. Always JSON (no streaming).
+async fn embeddings(
+    State(state): State<AppState>,
+    body: Result<Json<EmbeddingsRequest>, axum::extract::rejection::JsonRejection>,
+) -> Response {
+    let Json(req) = match body {
+        Ok(b) => b,
+        Err(e) => {
+            return json_error(
+                StatusCode::BAD_REQUEST,
+                ErrorResponse::bad_request(e.body_text()),
+            );
+        }
+    };
+
+    let store = state.store.read().await;
+    match state.router.embeddings(&store, &req).await {
+        Ok(UpstreamReply::Json { status, body }) => {
+            let code = StatusCode::from_u16(status).unwrap_or(StatusCode::OK);
+            (code, Json(body)).into_response()
+        }
+        Ok(UpstreamReply::Stream { .. }) => json_error(
+            StatusCode::BAD_GATEWAY,
+            ErrorResponse::new("upstream returned a stream for an embeddings request"),
+        ),
+        Err(e) => map_router_error(e),
     }
 }
 

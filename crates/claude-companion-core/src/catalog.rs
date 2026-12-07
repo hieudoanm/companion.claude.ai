@@ -80,9 +80,11 @@ impl Catalog {
         creds
     }
 
-    /// Providers that accept keyless access (seed tier).
+    /// Providers that accept keyless access. Currently none — Pollinations
+    /// moved chat completions behind a required API key (its `/models`
+    /// listing may still be public, but serving requests is not).
     pub fn keyless_providers() -> Vec<ProviderId> {
-        vec![ProviderId::Pollinations]
+        Vec::new()
     }
 
     async fn fetch_provider_models(
@@ -95,8 +97,9 @@ impl Catalog {
         for (k, v) in def.extra_headers {
             req = req.header(*k, *v);
         }
-        // Pollinations serves /models without auth; a missing/invalid key
-        // must not hide its catalog — send the key only when we have one.
+        // Some providers serve /models without auth while chat completions
+        // require a key; a missing/invalid key must not hide the catalog —
+        // send the key only when we have one.
         if let Some(c) = cred {
             if c.provider == def.id {
                 req = req.bearer_auth(&c.key);

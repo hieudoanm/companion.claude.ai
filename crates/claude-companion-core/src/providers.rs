@@ -161,7 +161,7 @@ pub const REGISTRY: &[ProviderDef] = &[
         "https://gen.pollinations.ai/v1",
         "POLLINATIONS_API_KEY",
         "https://pollinations.ai/",
-        "Free OpenAI-compatible tier; key from pollinations.ai (seed tier now requires one).",
+        "Requires an API key (pollinations.ai); the old seed tier now 401s.",
     ),
     def(
         ProviderId::Llmtr,
@@ -305,11 +305,9 @@ mod tests {
 
     #[test]
     fn keyless_and_header_exceptions_are_explicit() {
-        // Only Pollinations serves /models without auth.
-        assert_eq!(
-            crate::catalog::Catalog::keyless_providers(),
-            vec![ProviderId::Pollinations]
-        );
+        // No provider currently serves requests keyless (Pollinations
+        // moved chat completions behind a required API key).
+        assert!(crate::catalog::Catalog::keyless_providers().is_empty());
         // Routeway is the only provider needing a browser UA.
         let with_ua: Vec<_> = all()
             .iter()
