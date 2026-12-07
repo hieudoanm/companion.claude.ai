@@ -32,10 +32,12 @@ three together or installs break.
 `cli-claude-companion-<target-triple>[.exe]` — Rust CLI binaries built by
 the `cli-build` matrix and shipped in the same `latest` release; referenced
 by `scripts/install.sh --cli`, `RELEASE.md`, and the landing downloads page.
-The `/v1/messages` Anthropic endpoint is translated to Chat Completions
-upstream in `crates/claude-companion-core/src/anthropic.rs` — it always
-buffers upstream replies (non-streaming) and re-emits Anthropic SSE, so
-failover/benching stays identical to `/v1/chat/completions`.
+The `/v1/messages` Anthropic and `/v1/responses` OpenAI endpoints are
+translated to Chat Completions upstream in
+`crates/claude-companion-core/src/anthropic.rs` and `responses.rs` — they
+always buffer upstream replies (non-streaming) and re-emit the client's
+SSE format, so failover/benching stays identical to
+`/v1/chat/completions`.
 
 ## Debugging
 

@@ -8,3 +8,6 @@ pub mod open_code;
 
 #[path = "claude-code.rs"]
 pub mod claude_code;
+
+#[path = "codex.rs"]
+pub mod codex;

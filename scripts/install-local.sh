@@ -160,7 +160,7 @@ install_cli() {
 Next steps:
   1. claude-companion keys add <provider> <api-key>   # e.g. groq, google
   2. claude-companion serve                            # proxy on :8787
-  3. claude-companion setup --agent claude-code        # or --agent opencode
+  3. claude-companion setup --agent claude-code        # or --agent codex|opencode
 EOF
 }
 

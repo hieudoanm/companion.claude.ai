@@ -7,6 +7,7 @@ pub mod catalog;
 pub mod keys;
 pub mod paths;
 pub mod providers;
+pub mod responses;
 pub mod router;
 pub mod server;
 pub mod types;

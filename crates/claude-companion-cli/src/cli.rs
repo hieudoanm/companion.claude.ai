@@ -1,7 +1,7 @@
 use anyhow::{bail, Context, Result};
 use clap::{Args, Subcommand};
 use claude_companion_core::{
-    agents::{claude_code, open_code as opencode},
+    agents::{claude_code, codex, open_code as opencode},
     keys::{KeyStoreError, Store},
     paths, providers,
     types::ModelEntry,
@@ -112,7 +112,7 @@ pub struct TuiArgs {
 
 #[derive(Args)]
 pub struct SetupArgs {
-    /// Which agent to configure: `opencode` or `claude-code`.
+    /// Which agent to configure: `opencode`, `claude-code`, or `codex`.
     #[arg(long, default_value = "opencode")]
     pub agent: String,
     /// Base URL of the local proxy.
@@ -411,9 +411,8 @@ pub fn providers() -> Result<()> {
 
 pub async fn setup(args: SetupArgs) -> Result<()> {
     match args.agent.as_str() {
-        "opencode" | "open-code" => {}
-        "claude-code" | "claude" => {}
-        other => bail!("unknown --agent '{other}' — expected opencode or claude-code"),
+        "opencode" | "open-code" | "claude-code" | "claude" | "codex" => {}
+        other => bail!("unknown --agent '{other}' — expected opencode, claude-code, or codex"),
     }
     paths::ensure_data_dir()?;
     let state = crate::shared_state().await?;
@@ -444,6 +443,12 @@ pub async fn setup(args: SetupArgs) -> Result<()> {
                 .as_deref()
                 .and_then(|d| models.iter().find(|m| m.id == d));
             setup_claude_code(&args, entry)
+        }
+        "codex" => {
+            let entry = default
+                .as_deref()
+                .and_then(|d| models.iter().find(|m| m.id == d));
+            setup_codex(&args, entry)
         }
         _ => setup_open_code(&args, &models, default.as_deref()),
     }
@@ -508,6 +513,54 @@ fn setup_claude_code(args: &SetupArgs, model: Option<&ModelEntry>) -> Result<()>
          it will route through the local proxy."
     );
     Ok(())
+}
+
+fn setup_codex(args: &SetupArgs, model: Option<&ModelEntry>) -> Result<()> {
+    let Some(model) = model else {
+        bail!("could not pick a default model — pass --model (see `claude-companion models`)");
+    };
+    let block = codex::config_block(&args.url, &model.id, model.context_length);
+    let env = codex::merge_env(&read_to_string_lossy(&codex::env_path()));
+
+    if args.dry_run {
+        println!("# {}", codex::config_path().display());
+        println!("{block}");
+        println!("# {}", codex::env_path().display());
+        println!("{env}");
+        return Ok(());
+    }
+
+    let cfg = codex::config_path();
+    if let Some(dir) = cfg.parent() {
+        std::fs::create_dir_all(dir)?;
+    }
+    let existing = std::fs::read_to_string(&cfg).unwrap_or_default();
+    std::fs::write(&cfg, codex::merge_config(&existing, &block))?;
+
+    let env_path = codex::env_path();
+    if let Some(dir) = env_path.parent() {
+        std::fs::create_dir_all(dir)?;
+    }
+    std::fs::write(&env_path, env)?;
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::PermissionsExt;
+        std::fs::set_permissions(&env_path, std::fs::Permissions::from_mode(0o600))?;
+    }
+
+    println!("codex configured:");
+    println!("  config: {}", cfg.display());
+    println!("  env:    {} (0600)", env_path.display());
+    println!("  model:  {}", model.id);
+    println!(
+        "start the proxy with `claude-companion serve`, then run `codex` — \
+         it will route through the local proxy via the Responses API."
+    );
+    Ok(())
+}
+
+fn read_to_string_lossy(path: &Path) -> String {
+    std::fs::read_to_string(path).unwrap_or_default()
 }
 
 /// Provider preference for the default model — direct providers with reliable
@@ -734,6 +787,26 @@ pub async fn doctor() -> Result<()> {
                     cc_cfg.display()
                 )
             }),
+    );
+
+    let codex_cfg = codex::config_path();
+    let codex_ok = std::fs::read_to_string(&codex_cfg)
+        .map(|t| t.contains("[model_providers.claude-companion]"))
+        .unwrap_or(false)
+        && std::fs::read_to_string(codex::env_path())
+            .map(|t| t.contains(&format!("{}=", codex::ENV_KEY)))
+            .unwrap_or(false);
+    check(
+        "codex config",
+        codex_ok,
+        if codex_ok {
+            format!("{}", codex_cfg.display())
+        } else {
+            format!(
+                "not configured — run `claude-companion setup --agent codex` (expected {})",
+                codex_cfg.display()
+            )
+        },
     );
 
     let ledger_path = paths::usage_ledger_path();

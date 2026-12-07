@@ -5,6 +5,7 @@
 use crate::anthropic::{self, MessagesRequest};
 use crate::catalog::SharedCatalog;
 use crate::keys::Store;
+use crate::responses::{self, ResponsesRequest};
 use crate::router::{Router, RouterError, UpstreamReply};
 use crate::types::{ChatCompletionRequest, ErrorResponse, ModelsResponse};
 use axum::{
@@ -33,6 +34,7 @@ pub fn build_router(state: AppState) -> AxumRouter {
         .route("/v1/chat/completions", post(chat_completions))
         .route("/v1/messages", post(messages))
         .route("/v1/messages/count_tokens", post(count_tokens))
+        .route("/v1/responses", post(create_response))
         .route("/v1/usage", get(usage_json))
         .route("/usage", get(usage_dashboard))
         .route("/health", get(health))
@@ -231,6 +233,107 @@ async fn messages(
             }
         }
         Err(e) => map_router_error_anthropic(e),
+    }
+}
+
+fn map_router_error_responses(err: RouterError) -> Response {
+    let (status, kind, msg) = match err {
+        RouterError::ModelNotFound(model) => (
+            StatusCode::NOT_FOUND,
+            "not_found_error",
+            format!("model '{model}' is not available on any configured provider"),
+        ),
+        RouterError::NoCredentials(model) => (
+            StatusCode::SERVICE_UNAVAILABLE,
+            "server_error",
+            format!(
+                "no credentials configured for providers serving '{model}' — run `claude-companion keys add` or set the provider env var"
+            ),
+        ),
+        RouterError::AllFailed(msg) => (
+            StatusCode::BAD_GATEWAY,
+            "server_error",
+            format!("all upstream attempts failed: {msg}"),
+        ),
+    };
+    (status, Json(responses::error_body(kind, msg))).into_response()
+}
+
+/// `POST /v1/responses` — OpenAI Responses API for Codex CLI and other
+/// Responses clients. Translated to Chat Completions, routed upstream
+/// non-streaming, returned as a `response` object (JSON or SSE when
+/// `stream: true`).
+async fn create_response(
+    State(state): State<AppState>,
+    body: Result<Json<ResponsesRequest>, axum::extract::rejection::JsonRejection>,
+) -> Response {
+    let Json(req) = match body {
+        Ok(b) => b,
+        Err(e) => {
+            return (
+                StatusCode::BAD_REQUEST,
+                Json(responses::error_body(
+                    "invalid_request_error",
+                    e.body_text(),
+                )),
+            )
+                .into_response();
+        }
+    };
+
+    let chat_req = responses::to_chat_request(&req);
+    let store = state.store.read().await;
+    match state.router.chat_completions(&store, &chat_req).await {
+        Ok(UpstreamReply::Json { body, .. }) => {
+            let response = responses::from_chat_response(&body, &req.model);
+            if req.stream.unwrap_or(false) {
+                Response::builder()
+                    .status(StatusCode::OK)
+                    .header(header::CONTENT_TYPE, "text/event-stream")
+                    .header(header::CACHE_CONTROL, "no-cache")
+                    .body(Body::from(responses::sse_events(&response)))
+                    .unwrap()
+            } else {
+                Json(response).into_response()
+            }
+        }
+        // stream was forced off upstream; a Stream reply means a provider
+        // ignored it — buffer and re-emit as Responses SSE anyway.
+        Ok(UpstreamReply::Stream { body, .. }) => {
+            let collected = body
+                .fold(Vec::new(), |mut acc, chunk| async move {
+                    if let Ok(bytes) = chunk {
+                        acc.extend_from_slice(&bytes);
+                    }
+                    acc
+                })
+                .await;
+            let text = String::from_utf8_lossy(&collected).to_string();
+            let response = serde_json::from_str::<Value>(&text)
+                .map(|v| responses::from_chat_response(&v, &req.model))
+                .unwrap_or_else(|_| {
+                    responses::from_chat_response(
+                        &json!({
+                            "id": "buffered",
+                            "choices": [{"finish_reason": "stop",
+                                "message": {"role": "assistant", "content": text}}],
+                            "usage": {}
+                        }),
+                        &req.model,
+                    )
+                });
+            if req.stream.unwrap_or(false) {
+                Response::builder()
+                    .status(StatusCode::OK)
+                    .header(header::CONTENT_TYPE, "text/event-stream")
+                    .header(header::CACHE_CONTROL, "no-cache")
+                    .body(Body::from(responses::sse_events(&response)))
+                    .unwrap()
+            } else {
+                Json(response).into_response()
+            }
+        }
+        Err(e) => map_router_error_responses(e),
     }
 }
 

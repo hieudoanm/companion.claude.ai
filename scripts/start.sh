@@ -2,11 +2,11 @@
 # Claude Companion — one-command start.
 #
 # Builds the release binary, imports provider keys from env vars, starts the
-# proxy on :8787, verifies it, and wires up an agent (opencode or claude-code).
+# proxy on :8787, verifies it, and wires up an agent (opencode, claude-code, or codex).
 # The server keeps running in the background after the script exits.
 #
 # Usage:
-#   ./scripts/start.sh [--port 8787] [--agent opencode|claude-code] [--no-setup] [--no-build]
+#   ./scripts/start.sh [--port 8787] [--agent opencode|claude-code|codex] [--no-setup] [--no-build]
 #
 # Env keys are picked up automatically (GEMINI_API_KEY, GROQ_API_KEY, ...).
 # Add keys afterwards with `claude-companion keys add <provider> <key>` —
@@ -31,8 +31,8 @@ while [ $# -gt 0 ]; do
 done
 
 case "$AGENT" in
-  opencode|open-code|claude|claude-code) ;;
-  *) echo "unknown --agent '$AGENT' (expected opencode or claude-code)" >&2; exit 2 ;;
+  opencode|open-code|claude|claude-code|codex) ;;
+  *) echo "unknown --agent '$AGENT' (expected opencode, claude-code, or codex)" >&2; exit 2 ;;
 esac
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -101,7 +101,8 @@ fi
 
 echo
 echo "Claude Companion is running → $URL/v1"
-echo "  Anthropic API: $URL/v1/messages (claude-code)"
-echo "  OpenAI API:    $URL/v1/chat/completions (opencode)"
+echo "  Anthropic API:  $URL/v1/messages (claude-code)"
+echo "  Responses API:  $URL/v1/responses (codex)"
+echo "  Chat API:       $URL/v1/chat/completions (opencode)"
 echo "  logs:   tail -f $LOG"
 echo "  stop:   kill \$(cat $PIDFILE)"

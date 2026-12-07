@@ -13,8 +13,9 @@ free-tier LLM providers for Claude Code and OpenCode.
 companion.claude.ai/
 ├── crates/
 │   ├── claude-companion-core/  # lib: providers, keys, catalog, router, server,
-│   │                           #   anthropic.rs (Messages API ⇄ Chat Completions),
-│   │                           #   agents/ (open-code, claude-code generators)
+│   │                           #   anthropic.rs + responses.rs (API ⇄ Chat
+│   │                           #   Completions), agents/ (opencode, claude-code,
+│   │                           #   codex generators)
 │   └── claude-companion-cli/   # `claude-companion` binary (clap) + ratatui TUI
 ├── packages/
 │   ├── extensions/
@@ -26,9 +27,9 @@ companion.claude.ai/
 
 ## claude-companion CLI
 
-Local OpenAI-compatible proxy (`/v1/chat/completions`) **and** Anthropic
-Messages API (`/v1/messages`) over free-tier providers — failover across
-keys, in-memory benches, usage ledger. Loopback only.
+Local OpenAI-compatible proxy (`/v1/chat/completions`, `/v1/responses`)
+**and** Anthropic Messages API (`/v1/messages`) over free-tier providers —
+failover across keys, in-memory benches, usage ledger. Loopback only.
 
 ```bash
 cargo build --release -p claude-companion-cli   # or: scripts/install.sh --cli
@@ -36,6 +37,7 @@ cargo build --release -p claude-companion-cli   # or: scripts/install.sh --cli
 claude-companion keys add groq gsk_...          # provider keys (see `providers`)
 claude-companion serve                          # proxy on :8787
 claude-companion setup --agent claude-code      # ~/.claude/settings.json
+claude-companion setup --agent codex            # ~/.codex/config.toml + .env
 claude-companion setup --agent opencode         # opencode.json + auth.json
 claude-companion doctor                         # check wiring
 ```

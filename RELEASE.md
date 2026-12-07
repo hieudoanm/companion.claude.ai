@@ -29,8 +29,9 @@ curl -fsSL https://raw.githubusercontent.com/hieudoanm/companion.claude.ai/maste
 ## claude-companion CLI — latest build
 
 A local proxy that aggregates free-tier LLM providers behind a localhost
-`/v1` endpoint — for use with **Claude Code** (`/v1/messages`) and
-**OpenCode** (`/v1/chat/completions`). Store provider keys locally, pick a
+`/v1` endpoint — for use with **Claude Code** (`/v1/messages`),
+**Codex CLI** (`/v1/responses`), and **OpenCode**
+(`/v1/chat/completions`). Store provider keys locally, pick a
 model, point your agent at it. Loopback only; keys never leave your
 machine except to the providers you configure.
 

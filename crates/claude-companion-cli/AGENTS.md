@@ -15,7 +15,7 @@ cargo test -p claude-companion-cli
 ## Conventions
 
 - CLI owns argument parsing and I/O; provider/router logic stays in core.
-- `setup --agent opencode|claude-code` writes user config files — always
+- `setup --agent opencode|claude-code|codex` writes user config files — always
   show what will be written before overwriting (`--dry-run` prints).
 
 ## Validation
