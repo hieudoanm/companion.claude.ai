@@ -80,11 +80,15 @@ impl Catalog {
         creds
     }
 
-    /// Providers that accept keyless access. Currently none — Pollinations
-    /// moved chat completions behind a required API key (its `/models`
-    /// listing may still be public, but serving requests is not).
+    /// Providers that accept keyless access: Pollinations' legacy text API
+    /// (heavily rate-limited — ~1 reply/45s per IP) and local servers
+    /// (Ollama, LM Studio) which need no auth at all.
     pub fn keyless_providers() -> Vec<ProviderId> {
-        Vec::new()
+        vec![
+            ProviderId::PollinationsText,
+            ProviderId::OllamaLocal,
+            ProviderId::LmStudio,
+        ]
     }
 
     async fn fetch_provider_models(

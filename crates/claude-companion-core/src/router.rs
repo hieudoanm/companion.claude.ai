@@ -443,7 +443,9 @@ impl AttemptError {
     fn from_status(status: u16, _retry_after: Option<Duration>, body: String) -> Self {
         match status {
             401 | 403 => AttemptError::Fatal(status, body),
-            429 | 500..=599 => AttemptError::Retryable(status, body),
+            // 402 covers payment-required and Pollinations' FREE_LIMIT —
+            // bench briefly like a 429 so keyless tiers aren't hammered.
+            402 | 429 | 500..=599 => AttemptError::Retryable(status, body),
             _ => AttemptError::Fatal(status, body),
         }
     }

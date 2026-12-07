@@ -25,7 +25,13 @@ fn registry_ids_are_unique_and_parseable() {
     for def in providers::all() {
         assert!(seen.insert(def.id), "duplicate provider id");
         assert_eq!(ProviderId::parse(def.id.as_str()), Some(def.id));
-        assert!(def.base_url.starts_with("https://"));
+        // Remote providers must be TLS; loopback http is allowed for
+        // local servers (Ollama, LM Studio).
+        assert!(
+            def.base_url.starts_with("https://")
+                || def.base_url.starts_with("http://localhost")
+                || def.base_url.starts_with("http://127.0.0.1")
+        );
         assert!(!def.env_key.is_empty());
     }
 }

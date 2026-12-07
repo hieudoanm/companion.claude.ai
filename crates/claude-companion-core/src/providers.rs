@@ -22,6 +22,9 @@ pub enum ProviderId {
     #[serde(rename = "openrouter", alias = "open-router")]
     OpenRouter,
     Pollinations,
+    /// Legacy keyless text API (`text.pollinations.ai/openai`) — separate
+    /// from `Pollinations` (the keyed `gen.pollinations.ai` gateway).
+    PollinationsText,
     Llmtr,
     #[serde(rename = "huggingface", alias = "hugging-face")]
     HuggingFace,
@@ -29,6 +32,10 @@ pub enum ProviderId {
     Siliconflow,
     Routeway,
     OllamaCloud,
+    /// Local Ollama server (`ollama serve`) — OpenAI-compatible, keyless.
+    OllamaLocal,
+    /// LM Studio local server — OpenAI-compatible, keyless.
+    LmStudio,
     #[serde(rename = "reka", alias = "re-art")]
     ReArt,
 }
@@ -43,12 +50,15 @@ impl ProviderId {
             Self::Mistral => "mistral",
             Self::OpenRouter => "openrouter",
             Self::Pollinations => "pollinations",
+            Self::PollinationsText => "pollinations-text",
             Self::Llmtr => "llmtr",
             Self::HuggingFace => "huggingface",
             Self::Zhipu => "zhipu",
             Self::Siliconflow => "siliconflow",
             Self::Routeway => "routeway",
             Self::OllamaCloud => "ollama-cloud",
+            Self::OllamaLocal => "ollama-local",
+            Self::LmStudio => "lm-studio",
             Self::ReArt => "reka",
         }
     }
@@ -164,6 +174,14 @@ pub const REGISTRY: &[ProviderDef] = &[
         "Requires an API key (pollinations.ai); the old seed tier now 401s.",
     ),
     def(
+        ProviderId::PollinationsText,
+        "Pollinations Text (keyless)",
+        "https://text.pollinations.ai/openai",
+        "POLLINATIONS_TEXT_API_KEY",
+        "https://pollinations.ai/",
+        "Keyless classic API — ~1 reply/45s per IP; last-resort fallback only.",
+    ),
+    def(
         ProviderId::Llmtr,
         "LLMTR",
         "https://llmtr.com/v1",
@@ -213,6 +231,22 @@ pub const REGISTRY: &[ProviderDef] = &[
         "OLLAMA_API_KEY",
         "https://ollama.com/settings/keys",
         "Free plan: session caps and GPU-time quota; some models need a plan.",
+    ),
+    def(
+        ProviderId::OllamaLocal,
+        "Ollama (local)",
+        "http://localhost:11434/v1",
+        "OLLAMA_LOCAL_API_KEY",
+        "https://ollama.com/",
+        "Keyless local server — `ollama serve` + `ollama pull <model>`; models appear in the catalog while it runs.",
+    ),
+    def(
+        ProviderId::LmStudio,
+        "LM Studio (local)",
+        "http://localhost:1234/v1",
+        "LM_API_TOKEN",
+        "https://lmstudio.ai/",
+        "Keyless local server — start the model in LM Studio's Local Server tab.",
     ),
     def(
         ProviderId::ReArt,
@@ -305,9 +339,15 @@ mod tests {
 
     #[test]
     fn keyless_and_header_exceptions_are_explicit() {
-        // No provider currently serves requests keyless (Pollinations
-        // moved chat completions behind a required API key).
-        assert!(crate::catalog::Catalog::keyless_providers().is_empty());
+        // Keyless providers: Pollinations legacy text + local servers.
+        assert_eq!(
+            crate::catalog::Catalog::keyless_providers(),
+            vec![
+                ProviderId::PollinationsText,
+                ProviderId::OllamaLocal,
+                ProviderId::LmStudio,
+            ]
+        );
         // Routeway is the only provider needing a browser UA.
         let with_ua: Vec<_> = all()
             .iter()

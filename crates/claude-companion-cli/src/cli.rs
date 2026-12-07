@@ -587,6 +587,8 @@ fn provider_rank(pid: &str) -> u8 {
         "huggingface" => 6,
         "siliconflow" => 7,
         "ollama-cloud" => 8,
+        "ollama-local" => 8,
+        "lm-studio" => 9,
         "reka" => 9,
         "llmtr" => 10,
         "routeway" => 11,
