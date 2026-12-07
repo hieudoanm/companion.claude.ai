@@ -6,3 +6,6 @@ out/
 .turbo
 .husky/_/
 target/
+
+# tracers
+.tracers/cache/
