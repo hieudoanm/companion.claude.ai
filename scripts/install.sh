@@ -133,6 +133,7 @@ cli_asset() {
     Linux)
       case "$(uname -m)" in
         x86_64) echo "cli-claude-companion-x86_64-unknown-linux-gnu" ;;
+        arm64|aarch64) echo "cli-claude-companion-aarch64-unknown-linux-gnu" ;;
         *)      return 1 ;;
       esac ;;
     *) return 1 ;;

@@ -87,6 +87,10 @@ const CLI_CELLS: DownloadCell[] = [
         label: 'binary',
         href: `${RELEASES}/cli-claude-companion-x86_64-unknown-linux-gnu`,
       },
+      {
+        label: 'binary (ARM64)',
+        href: `${RELEASES}/cli-claude-companion-aarch64-unknown-linux-gnu`,
+      },
     ],
   },
   {
@@ -97,6 +101,10 @@ const CLI_CELLS: DownloadCell[] = [
       {
         label: '.exe',
         href: `${RELEASES}/cli-claude-companion-x86_64-pc-windows-msvc.exe`,
+      },
+      {
+        label: 'ARM64 (.exe)',
+        href: `${RELEASES}/cli-claude-companion-aarch64-pc-windows-msvc.exe`,
       },
     ],
   },
