@@ -2,12 +2,13 @@ import type { Metadata } from 'next';
 import type { FC } from 'react';
 import {
   PiAppleLogo,
-  PiGithubLogo,
   PiLinuxLogo,
   PiBrowser,
+  PiGoogleChromeLogo,
   PiTerminal,
   PiWindowsLogo,
 } from 'react-icons/pi';
+import { FaFirefox, FaSafari } from 'react-icons/fa';
 import DownloadsTemplate from '@/components/templates/DownloadsTemplate';
 import type {
   DownloadCell,
@@ -23,12 +24,10 @@ export const metadata: Metadata = {
 
 const REPO = 'https://github.com/hieudoanm/companion.claude.ai';
 const RELEASES = `${REPO}/releases/latest/download`;
-const EXTENSION = `${REPO}/tree/master/packages/extensions/browsers`;
-
 const EXTENSION_CELLS: DownloadCell[] = [
   {
     name: 'Chromium',
-    icon: PiBrowser,
+    icon: PiGoogleChromeLogo,
     desc: 'Chrome, Edge, Brave, Arc — Manifest V3 build.',
     assets: [
       { label: '.crx', href: `${RELEASES}/claude-usage-v3.crx` },
@@ -37,7 +36,7 @@ const EXTENSION_CELLS: DownloadCell[] = [
   },
   {
     name: 'Firefox',
-    icon: PiBrowser,
+    icon: FaFirefox,
     desc: 'Firefox and other WebExtensions-compatible browsers — Manifest V2 build.',
     assets: [
       { label: '.xpi', href: `${RELEASES}/claude-usage-v2.xpi` },
@@ -45,12 +44,14 @@ const EXTENSION_CELLS: DownloadCell[] = [
     ],
   },
   {
-    name: 'Source',
-    icon: PiGithubLogo,
-    desc: 'Build it yourself — the extension is plain TypeScript + webpack.',
+    name: 'Safari',
+    icon: FaSafari,
+    desc: 'Safari — WebExtension build for macOS.',
     assets: [
-      { label: 'Repository', href: EXTENSION },
-      { label: 'Latest release', href: `${REPO}/releases/latest` },
+      {
+        label: '.zip',
+        href: `${RELEASES}/claude-usage-safari.zip`,
+      },
     ],
   },
 ];
@@ -126,7 +127,7 @@ const SECTIONS: DownloadSection[] = [
     ),
   },
   {
-    title: 'Browser Extensions',
+    title: 'Browsers Extensions',
     icon: PiBrowser,
     cells: EXTENSION_CELLS,
     dropdown: true,
