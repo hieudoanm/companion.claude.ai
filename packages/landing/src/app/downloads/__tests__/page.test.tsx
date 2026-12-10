@@ -24,9 +24,9 @@ describe('downloads page', () => {
     );
   });
 
-  it('links the extension source and latest release', () => {
+  it('links the CLI source and latest release', () => {
     expect(html).toContain(
-      'href="https://github.com/hieudoanm/companion.claude.ai/tree/master/packages/extensions/browsers"'
+      'href="https://github.com/hieudoanm/companion.claude.ai/tree/master/crates"'
     );
     expect(html).toContain(
       'href="https://github.com/hieudoanm/companion.claude.ai/releases/latest"'
