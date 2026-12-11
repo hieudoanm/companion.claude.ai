@@ -1,0 +1,18 @@
+version: 2
+updates:
+  # Version updates are handled by Renovate; this entry exists only to
+  # scope security-update ignores. open-pull-requests-limit: 0 keeps
+  # Dependabot from opening version-update PRs.
+  - package-ecosystem: npm
+    directory: '/'
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 0
+    ignore:
+      # css-what@<8.1.0 has no patched release resolvable from the current
+      # lockfile (latest resolvable is 6.2.2) — Dependabot cannot fix it.
+      - dependency-name: 'css-what'
+      # minimatch 3.x transitive copies have no patched release for the
+      # current advisories.
+      - dependency-name: 'minimatch'
+        versions: ['3.x']
