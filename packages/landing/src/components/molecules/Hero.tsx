@@ -54,7 +54,7 @@ const Hero: FC<HeroProps> = ({
         <div className="mt-8 flex flex-wrap justify-start gap-3">
           <HeroButton link={primary} className="btn btn-primary btn-lg" />
           {secondary && (
-            <HeroButton link={secondary} className="btn btn-outline btn-lg" />
+            <HeroButton link={secondary} className="btn btn-ghost btn-lg" />
           )}
         </div>
         <dl className="mt-10 grid grid-cols-3 gap-6">
