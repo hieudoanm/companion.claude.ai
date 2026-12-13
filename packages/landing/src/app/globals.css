@@ -85,16 +85,6 @@
 
 /* ---------- outline buttons: soften so they don't overpower ---------- */
 
-.btn-outline {
-  border-color: color-mix(in oklab, currentColor 30%, transparent);
-  color: color-mix(in oklab, currentColor 80%, transparent);
-}
-
-.btn-outline:hover {
-  border-color: color-mix(in oklab, currentColor 50%, transparent);
-  background-color: color-mix(in oklab, currentColor 8%, transparent);
-}
-
 /* ---------- docs prose (Tailwind Typography, literal theme values) ---------- */
 
 .prose {
@@ -142,8 +132,8 @@ main {
 /* Terminals stay dark in every theme: re-scope the neutral tokens that
    .mockup-code reads. */
 .mockup-code {
-  --color-neutral: oklch(0.7 0 0);
-  --color-neutral-content: oklch(0.12 0 0);
+  --color-neutral: oklch(0.15 0 0);
+  --color-neutral-content: oklch(0.95 0 0);
 }
 
 /* Terminal's dim token uses base-content — invisible on the dark bg. */
