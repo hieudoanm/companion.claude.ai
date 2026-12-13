@@ -39,7 +39,7 @@ pnpm run typecheck
 - `basePath`/`assetPrefix` are `/companion.claude.ai` in production builds;
   `next/link` and metadata handle it automatically, raw `<img src>` paths must
   include it (see the `LOGO` constant in `layout.tsx`).
-- Themes are `data-theme="claudeai-light"`/`"claudeai-dark"` on `<html>`; the
+- Themes are `data-theme="claudeai-light"`/`"claudeai-light"` on `<html>`; the
   init script in `layout.tsx` must stay in sync with `ThemeToggle`'s storage key
   (`claudeai-theme`) and theme names.
 - Fonts: Inter via `next/font`; mono stack for terminal/code only.
