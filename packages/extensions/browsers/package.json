@@ -50,7 +50,7 @@
     "jiti": "2.7.0",
     "jsdom": "31.3.0",
     "prettier": "3.10.2",
-    "rimraf": "6.1.4",
+    "rimraf": "6.1.5",
     "style-loader": "4.0.0",
     "ts-loader": "9.6.2",
     "ts-node": "10.9.2",
