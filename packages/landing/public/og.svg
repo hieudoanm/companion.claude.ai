@@ -1,11 +1,39 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
-  <rect width="1200" height="630" fill="#16120f"/>
-  <g transform="translate(540 215) scale(2.6)">
-    <rect x="4" y="4" width="56" height="56" rx="16" fill="#D97757"/>
-    <path d="M18 40a14 14 0 0 1 28 0" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
-    <line x1="32" y1="40" x2="43" y2="29" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
-    <circle cx="32" cy="40" r="4.5" fill="#fff"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640">
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#0A0A0A" stroke-opacity=".045"/>
+    </pattern>
+    <!-- monochrome bg -->
+  </defs>
+
+  <rect width="1280" height="640" fill="#FAFAFA"/>
+  <rect width="1280" height="640" fill="url(#grid)"/>
+
+  <!-- Header -->
+  <g font-family="Arial, Helvetica, sans-serif" fill="#0A0A0A">
+    <text x="76" y="75" font-size="17" font-weight="700" letter-spacing="3">CLAUDE.AI</text>
+    <text x="1204" y="75" text-anchor="end" font-size="12" letter-spacing="2" fill="#737373">HIEUDOANM.GITHUB.IO</text>
   </g>
-  <text x="600" y="430" text-anchor="middle" font-family="Inter, sans-serif" font-size="64" font-weight="700" fill="#f3ede8">Claude Companion</text>
-  <text x="600" y="490" text-anchor="middle" font-family="Inter, sans-serif" font-size="30" fill="#b8a99c">Claude Usage Widget — know your limits before you hit them.</text>
+  <path d="M76 100H1204" stroke="#0A0A0A" stroke-opacity=".18"/>
+
+  <!-- Logo -->
+  <g transform="translate(75 105) scale(0.95)">
+<text x="210" y="295" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="180" font-weight="800" letter-spacing="-6" fill="#0A0A0A">AI</text>
+  </g>
+
+  <!-- Main -->
+  <g font-family="Arial, Helvetica, sans-serif" fill="#0A0A0A">
+    <text x="490" y="190" font-size="16" letter-spacing="3" fill="#737373">USAGE WIDGET</text>
+    <text x="484" y="280" font-size="76" font-weight="700" letter-spacing="-4">Claude Companion</text>
+    <text x="490" y="350" font-size="23" fill="#555555">Live Claude usage on</text>
+    <text x="490" y="386" font-size="23" fill="#555555">claude.ai — 5-hour</text>
+    <text x="490" y="422" font-size="23" fill="#555555">session and weekly limits.</text>
+  </g>
+
+  <!-- Footer -->
+  <path d="M76 570H1204" stroke="#0A0A0A" stroke-opacity=".18"/>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#737373" letter-spacing="1.5">
+    <text x="76" y="598">BROWSER EXTENSION · MIT</text>
+    <text x="1204" y="598" text-anchor="end">HIEUDOANM.GITHUB.IO/CLAUDE.AI/</text>
+  </g>
 </svg>

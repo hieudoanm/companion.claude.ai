@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 420" width="420" height="420">
   <defs>
     <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#181A20"/>
-      <stop offset="55%" stop-color="#181A20"/>
-      <stop offset="100%" stop-color="#181A20"/>
+      <stop offset="0%" stop-color="#0A0A0A"/>
+      <stop offset="55%" stop-color="#0A0A0A"/>
+      <stop offset="100%" stop-color="#0A0A0A"/>
     </linearGradient>
   </defs>
-  <rect x="14" y="14" width="392" height="392" rx="88" ry="88" fill="#F39A62"/>
+  <rect x="14" y="14" width="392" height="392" rx="88" ry="88" fill="#FFFFFF"/>
   <text x="210" y="278" text-anchor="middle"
         font-family="Helvetica, Arial, sans-serif"
-        font-size="190" font-weight="800" letter-spacing="-6" fill="#181A20">AI</text>
+        font-size="190" font-weight="800" letter-spacing="-6" fill="#0A0A0A">AI</text>
 </svg>

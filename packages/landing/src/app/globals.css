@@ -12,40 +12,33 @@
   default: false;
   prefersdark: false;
   color-scheme: 'light';
-  --color-base-100: oklch(97.3% 0.003 264.5);
-  --color-base-200: oklch(95.2% 0.006 264.5);
-  --color-base-300: oklch(92.7% 0.009 258.3);
-  --color-base-content: oklch(26% 0.016 264.2);
-  --color-primary: oklch(53.9% 0.137 45);
-  --color-primary-content: oklch(100% 0 0);
-  --color-secondary: oklch(51.5% 0.154 295.1);
-  --color-secondary-content: oklch(100% 0 0);
-  --color-accent: oklch(51.9% 0.104 157.1);
-  --color-accent-content: oklch(100% 0 0);
-  --color-neutral: oklch(26% 0.016 264.2);
-  --color-neutral-content: oklch(97.3% 0.003 264.5);
-  --color-info: oklch(51.7% 0.133 253.9);
-  --color-info-content: oklch(100% 0 0);
-  --color-success: oklch(51.9% 0.104 157.1);
-  --color-success-content: oklch(100% 0 0);
-  --color-warning: oklch(54.2% 0.105 86.3);
-  --color-warning-content: oklch(100% 0 0);
-  --color-error: oklch(55.2% 0.17 18.9);
-  --color-error-content: oklch(100% 0 0);
-  /* Extended Palette */
-  --color-red: oklch(55.2% 0.17 18.9);
-  --color-orange: oklch(53.9% 0.137 45);
-  --color-yellow: oklch(54.2% 0.105 86.3);
-  --color-green: oklch(51.9% 0.104 157.1);
-  --color-blue: oklch(51.7% 0.133 253.9);
-  --color-purple: oklch(51.5% 0.154 295.1);
-  --radius-selector: 0.5rem;
+  --color-base-100: oklch(1 0 0);
+  --color-base-200: oklch(0.97 0 0);
+  --color-base-300: oklch(0.92 0 0);
+  --color-base-content: oklch(0.15 0 0);
+  --color-primary: oklch(0.15 0 0);
+  --color-primary-content: oklch(0.98 0 0);
+  --color-secondary: oklch(0.4 0 0);
+  --color-secondary-content: oklch(0.98 0 0);
+  --color-accent: oklch(0.15 0 0);
+  --color-accent-content: oklch(0.98 0 0);
+  --color-neutral: oklch(0.4 0 0);
+  --color-neutral-content: oklch(0.98 0 0);
+  --color-info: oklch(0.45 0 0);
+  --color-info-content: oklch(0.98 0 0);
+  --color-success: oklch(0.5 0 0);
+  --color-success-content: oklch(0.98 0 0);
+  --color-warning: oklch(0.55 0 0);
+  --color-warning-content: oklch(0.98 0 0);
+  --color-error: oklch(0.55 0.18 25);
+  --color-error-content: oklch(0.98 0 0);
+  --radius-selector: 9999px;
   --radius-field: 0.25rem;
   --radius-box: 0.5rem;
   --size-selector: 0.25rem;
   --size-field: 0.25rem;
   --border: 1px;
-  --depth: 1;
+  --depth: 0;
   --noise: 0;
 }
 
@@ -54,40 +47,33 @@
   default: true;
   prefersdark: true;
   color-scheme: 'dark';
-  --color-base-100: oklch(21.8% 0.012 270.8);
-  --color-base-200: oklch(25.7% 0.016 269.1);
-  --color-base-300: oklch(29.7% 0.019 268);
-  --color-base-content: oklch(93.1% 0.007 268.5);
-  --color-primary: oklch(76.6% 0.129 51.9);
-  --color-primary-content: oklch(21.8% 0.012 270.8);
-  --color-secondary: oklch(72.1% 0.144 295);
-  --color-secondary-content: oklch(21.8% 0.012 270.8);
-  --color-accent: oklch(77% 0.107 158.1);
-  --color-accent-content: oklch(21.8% 0.012 270.8);
-  --color-neutral: oklch(29.7% 0.019 268);
-  --color-neutral-content: oklch(93.1% 0.007 268.5);
-  --color-info: oklch(72.5% 0.128 256.3);
-  --color-info-content: oklch(21.8% 0.012 270.8);
-  --color-success: oklch(77% 0.107 158.1);
-  --color-success-content: oklch(21.8% 0.012 270.8);
-  --color-warning: oklch(83.9% 0.118 88.2);
-  --color-warning-content: oklch(21.8% 0.012 270.8);
-  --color-error: oklch(69.2% 0.164 17.8);
-  --color-error-content: oklch(21.8% 0.012 270.8);
-  /* Extended Palette */
-  --color-red: oklch(69.2% 0.164 17.8);
-  --color-orange: oklch(76.6% 0.129 51.9);
-  --color-yellow: oklch(83.9% 0.118 88.2);
-  --color-green: oklch(77% 0.107 158.1);
-  --color-blue: oklch(72.5% 0.128 256.3);
-  --color-purple: oklch(72.1% 0.144 295);
-  --radius-selector: 0.5rem;
+  --color-base-100: oklch(0.14 0 0);
+  --color-base-200: oklch(0.18 0 0);
+  --color-base-300: oklch(0.24 0 0);
+  --color-base-content: oklch(0.95 0 0);
+  --color-primary: oklch(0.95 0 0);
+  --color-primary-content: oklch(0.12 0 0);
+  --color-secondary: oklch(0.7 0 0);
+  --color-secondary-content: oklch(0.12 0 0);
+  --color-accent: oklch(0.95 0 0);
+  --color-accent-content: oklch(0.12 0 0);
+  --color-neutral: oklch(0.7 0 0);
+  --color-neutral-content: oklch(0.12 0 0);
+  --color-info: oklch(0.7 0 0);
+  --color-info-content: oklch(0.12 0 0);
+  --color-success: oklch(0.7 0 0);
+  --color-success-content: oklch(0.12 0 0);
+  --color-warning: oklch(0.75 0 0);
+  --color-warning-content: oklch(0.12 0 0);
+  --color-error: oklch(0.7 0.15 25);
+  --color-error-content: oklch(0.12 0 0);
+  --radius-selector: 9999px;
   --radius-field: 0.25rem;
   --radius-box: 0.5rem;
   --size-selector: 0.25rem;
   --size-field: 0.25rem;
   --border: 1px;
-  --depth: 1;
+  --depth: 0;
   --noise: 0;
 }
 
@@ -135,4 +121,32 @@
   --tw-prose-counters: #9ca3af;
   --tw-prose-quotes: #9ca3af;
   --tw-prose-captions: #9ca3af;
+}
+
+/* Fully-rounded, flat buttons (ollama.com style) */
+.btn {
+  border-radius: 9999px;
+}
+
+/* Sticky-footer layout: page <main> grows, footer stays at the bottom. */
+body {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
+
+/* Terminals stay dark in every theme: re-scope the neutral tokens that
+   .mockup-code reads. */
+.mockup-code {
+  --color-neutral: oklch(0.7 0 0);
+  --color-neutral-content: oklch(0.12 0 0);
+}
+
+/* Terminal's dim token uses base-content — invisible on the dark bg. */
+.mockup-code .text-base-content\/50 {
+  color: color-mix(in oklch, var(--color-neutral-content) 50%, transparent);
 }
