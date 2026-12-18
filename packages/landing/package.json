@@ -31,7 +31,7 @@
     "eslint": "10.17.0",
     "eslint-config-next": "16.5.3",
     "kill-port": "2.0.1",
-    "playwright": "1.66.0",
+    "playwright": "1.66.1",
     "prettier": "3.10.3",
     "prettier-plugin-tailwindcss": "0.8.1",
     "rimraf": "6.1.5",
