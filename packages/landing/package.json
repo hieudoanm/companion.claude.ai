@@ -41,7 +41,7 @@
   },
   "description": "Claude Companion — static landing site for the Claude usage widget extension",
   "engines": {
-    "node": "26.15.0"
+    "node": "26.15.1"
   },
   "author": {
     "name": "hieudoanm",
