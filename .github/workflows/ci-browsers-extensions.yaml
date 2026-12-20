@@ -1,0 +1,113 @@
+name: CI / Browser Extensions
+
+permissions:
+  contents: read
+
+'on':
+  push:
+    branches:
+      - master
+  pull_request:
+    branches:
+      - master
+  workflow_dispatch:
+
+concurrency:
+  group: ci-browsers-extensions-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  extension-quality:
+    name: Extension - Quality
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v6.1.1
+        with:
+          version: 12.30.1
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Typecheck
+        working-directory: packages/extensions/browsers
+        run: pnpm typecheck
+
+      - name: Lint
+        working-directory: packages/extensions/browsers
+        run: pnpm lint:check
+
+      - name: Format check
+        working-directory: packages/extensions/browsers
+        run: pnpm format:check
+
+      - name: Test
+        working-directory: packages/extensions/browsers
+        run: pnpm test
+
+  extension-build:
+    name: Extension - Build
+    needs: extension-quality
+    # macOS is required for the Safari .appex packaging step (xcodebuild).
+    runs-on: macos-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v6.1.1
+        with:
+          version: 12.30.1
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build extension (webpack + zip/xpi/crx)
+        working-directory: packages/extensions/browsers
+        run: pnpm build
+
+      # Requires macOS + Xcode — produces download/claude-usage-safari.zip
+      # (<App>.app with the .appex in PlugIns, ad-hoc signed).
+      - name: Package Safari extension
+        working-directory: packages/extensions/browsers
+        run: make safari
+
+      # Rename to claude-usage-v{2,3}.<ext> — the names the landing
+      # downloads page and scripts/install.sh expect on the release.
+      - name: Stage release artifacts
+        run: |
+          mkdir -p release
+          for v in v2 v3; do
+            for ext in zip xpi crx; do
+              src="packages/extensions/browsers/download/$v/claude-usage.$ext"
+              [ -f "$src" ] && cp "$src" "release/claude-usage-$v.$ext"
+            done
+          done
+          src="packages/extensions/browsers/download/claude-usage-safari.zip"
+          [ -f "$src" ] && cp "$src" "release/claude-usage-safari.zip"
+          ls -la release/
+
+      - name: Upload extension build
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: browser-extension
+          path: release/
+          if-no-files-found: error
+          retention-days: 7
