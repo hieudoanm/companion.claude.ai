@@ -3,5 +3,10 @@ packages:
 
 minimumReleaseAge: 0
 
+overrides:
+  # Dependabot: cheerio/solid toolchain caps parse5 at ^7; force
+  # the security-patched 8.x line.
+  parse5: 8.1.1
+
 allowBuilds:
   esbuild: true
