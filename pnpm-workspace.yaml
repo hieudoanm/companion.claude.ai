@@ -6,7 +6,7 @@ minimumReleaseAge: 0
 overrides:
   # @tailwindcss/typography pins postcss-selector-parser@6.0.10 exactly;
   # force the security-patched 6.1.x line.
-  postcss-selector-parser: 6.1.6
+  postcss-selector-parser: 7.2.1
   # Dependabot: cheerio/solid toolchain caps parse5 at ^7; force
   # the security-patched 8.x line.
   parse5: 8.1.1
