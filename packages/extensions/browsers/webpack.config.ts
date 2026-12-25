@@ -61,7 +61,7 @@ export default [
   {
     ...baseConfig,
     output: {
-      path: path.resolve(__dirname, 'dist/v2'),
+      path: path.resolve(process.cwd(), 'dist/v2'),
       filename: '[name].js',
       clean: true,
     },
@@ -86,7 +86,7 @@ export default [
   {
     ...baseConfig,
     output: {
-      path: path.resolve(__dirname, 'dist/v3'),
+      path: path.resolve(process.cwd(), 'dist/v3'),
       filename: '[name].js',
       clean: true,
     },
