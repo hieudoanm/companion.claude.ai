@@ -7,6 +7,14 @@ plan usage (5-hour session and weekly windows) in a floating widget — plus
 `claude-companion`, a Rust CLI that runs a local proxy aggregating
 free-tier LLM providers for Claude Code and OpenCode.
 
+## Screenshots
+
+![Terminal install of the browser extension](assets/demo/png/terminal.png)
+
+|                                                      |                                                             |
+| ---------------------------------------------------- | ----------------------------------------------------------- |
+| ![Landing](packages/landing/screenshots/00-home.png) | ![Downloads](packages/landing/screenshots/01-downloads.png) |
+
 ## Repository layout
 
 ```text
