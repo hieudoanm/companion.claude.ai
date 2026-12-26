@@ -28,7 +28,9 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: ci-landing-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  group:
+    ci-landing-${{ github.workflow }}-${{ github.event.pull_request.number ||
+    github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -64,7 +66,7 @@ jobs:
 
       - name: Test landing
         working-directory: packages/landing
-        run: pnpm run test
+        run: pnpm run test:coverage
 
       - name: Build landing (Next.js static export)
         working-directory: packages/landing
