@@ -4,7 +4,7 @@ packages:
 minimumReleaseAge: 0
 
 overrides:
-  minimatch@>=7.0.0 <=11.0.7: ^11.0.8
+  minimatch@>=7.0.0 <=11.0.7: 11.0.27
   # @tailwindcss/typography pins postcss-selector-parser@6.0.10 exactly;
   # force the security-patched 6.1.x line.
   postcss-selector-parser: 7.2.1
