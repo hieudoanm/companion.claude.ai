@@ -12,7 +12,8 @@
     "prebuild": "rimraf .next out",
     "build": "next build",
     "test": "vitest run",
-    "e2e:screenshots": "node e2e/screenshots.mjs"
+    "e2e:screenshots": "node e2e/screenshots.mjs",
+    "test:coverage": "vitest run --coverage"
   },
   "dependencies": {
     "daisyui": "5.8.3",
@@ -26,11 +27,15 @@
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.5",
     "@tailwindcss/typography": "0.5.20",
+    "@testing-library/jest-dom": "8.0.0",
+    "@testing-library/react": "16.3.3",
     "@types/node": "26.6.12",
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
+    "@vitest/coverage-v8": "5.1.2",
     "eslint": "10.17.0",
     "eslint-config-next": "16.5.3",
+    "jsdom": "31.3.0",
     "kill-port": "2.0.1",
     "playwright": "1.66.1",
     "prettier": "3.10.3",
