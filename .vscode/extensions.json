@@ -49,12 +49,12 @@
     "redhat.vscode-yaml",
     "ritwickdey.LiveServer",
     "rust-lang.rust-analyzer",
+    "tauri-apps.tauri-vscode",
     "SonarSource.sonarlint-vscode",
     "twxs.cmake",
     "unifiedjs.vscode-mdx",
     "usernamehw.errorlens",
     "waderyan.gitblame",
-    "yzhang.markdown-all-in-one",
-    "prisma.prisma"
+    "yzhang.markdown-all-in-one"
   ]
 }
