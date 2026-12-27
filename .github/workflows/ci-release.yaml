@@ -41,6 +41,7 @@ jobs:
             exit 1
           fi
           gh run download "${run_id}" --name 'browser-extension' --dir dist
+          gh run download "${run_id}" --name 'browser-extension-safari' --dir dist
       - name: Download CLI artifacts (ci-cli)
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
