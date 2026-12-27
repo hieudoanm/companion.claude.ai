@@ -1,16 +1,16 @@
-## Claude Usage Widget — latest build
+## Claude Companion browser extension — latest build
 
-A free, open-source browser extension that shows your Claude plan usage —
-the 5-hour session window and the weekly allowance — in a floating widget
-on claude.ai, fetched live from the same-origin usage API. No account, no
+A free, open-source browser extension that shows your Claude plan usage — the
+5-hour session window and the weekly allowance — in a floating widget on
+claude.ai, fetched live from the same-origin usage API. No account, no
 telemetry, no data leaving your browser.
 
 ### Downloads
 
-| Browser                | Assets                                                                                                                                                                                                                                                                                                                                                             |
-| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Chromium (MV3)         | [claude-usage-v3.crx](https://github.com/hieudoanm/companion.claude.ai/releases/latest/download/claude-usage-v3.crx) · [claude-usage-v3.zip](https://github.com/hieudoanm/companion.claude.ai/releases/latest/download/claude-usage-v3.zip) · [claude-usage-v3.xpi](https://github.com/hieudoanm/companion.claude.ai/releases/latest/download/claude-usage-v3.xpi) |
-| Firefox / legacy (MV2) | [claude-usage-v2.xpi](https://github.com/hieudoanm/companion.claude.ai/releases/latest/download/claude-usage-v2.xpi) · [claude-usage-v2.zip](https://github.com/hieudoanm/companion.claude.ai/releases/latest/download/claude-usage-v2.zip)                                                                                                                        |
+| Browser                | Assets                                                                                                                                                                                                                                                                                                                                                                                     |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Chromium (MV3)         | [claude-companion-v3.crx](https://github.com/hieudoanm/companion.claude.ai/releases/latest/download/claude-companion-v3.crx) · [claude-companion-v3.zip](https://github.com/hieudoanm/companion.claude.ai/releases/latest/download/claude-companion-v3.zip) · [claude-companion-v3.xpi](https://github.com/hieudoanm/companion.claude.ai/releases/latest/download/claude-companion-v3.xpi) |
+| Firefox / legacy (MV2) | [claude-companion-v2.xpi](https://github.com/hieudoanm/companion.claude.ai/releases/latest/download/claude-companion-v2.xpi) · [claude-companion-v2.zip](https://github.com/hieudoanm/companion.claude.ai/releases/latest/download/claude-companion-v2.zip)                                                                                                                                |
 
 Or install from the command line:
 
@@ -21,19 +21,18 @@ curl -fsSL https://raw.githubusercontent.com/hieudoanm/companion.claude.ai/maste
 
 ### Install
 
-- **Chrome/Edge/Brave** — drag `claude-usage-v3.crx` onto `chrome://extensions`,
-  or unzip `claude-usage-v3.zip` and _Load unpacked_.
+- **Chrome/Edge/Brave** — drag `claude-companion-v3.crx` onto
+  `chrome://extensions`, or unzip `claude-companion-v3.zip` and _Load unpacked_.
 - **Firefox** — open `about:debugging` → _This Firefox_ → _Load Temporary
-  Add-on_ → pick `claude-usage-v2.xpi`.
+  Add-on_ → pick `claude-companion-v2.xpi`.
 
 ## claude-companion CLI — latest build
 
-A local proxy that aggregates free-tier LLM providers behind a localhost
-`/v1` endpoint — for use with **Claude Code** (`/v1/messages`),
-**Codex CLI** (`/v1/responses`), and **OpenCode**
-(`/v1/chat/completions`). Store provider keys locally, pick a
-model, point your agent at it. Loopback only; keys never leave your
-machine except to the providers you configure.
+A local proxy that aggregates free-tier LLM providers behind a localhost `/v1`
+endpoint — for use with **Claude Code** (`/v1/messages`), **Codex CLI**
+(`/v1/responses`), and **OpenCode** (`/v1/chat/completions`). Store provider
+keys locally, pick a model, point your agent at it. Loopback only; keys never
+leave your machine except to the providers you configure.
 
 ### Downloads
 

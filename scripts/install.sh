@@ -4,11 +4,11 @@ set -euo pipefail
 BASE_URL="https://github.com/hieudoanm/companion.claude.ai/releases/latest/download"
 
 # Release asset names (produced by CI from the Makefile output):
-#   claude-usage-v{2,3}.{zip,xpi,crx}
+#   claude-companion-v{2,3}.{zip,xpi,crx}
 #   cli-claude-companion-<target-triple>[.exe]
-ZIP_V3="$BASE_URL/claude-usage-v3.zip"
-XPI_V3="$BASE_URL/claude-usage-v3.xpi"
-ZIP_V2="$BASE_URL/claude-usage-v2.zip"
+ZIP_V3="$BASE_URL/claude-companion-v3.zip"
+XPI_V3="$BASE_URL/claude-companion-v3.xpi"
+ZIP_V2="$BASE_URL/claude-companion-v2.zip"
 
 ts() { date '+%Y-%m-%dT%H:%M:%S%z'; }
 
@@ -22,7 +22,7 @@ usage() {
 Usage: install.sh [--chrome|--firefox|--legacy|--cli|--all] [DEST]
 
   --chrome     Download and unpack the MV3 extension
-               (v3/claude-usage.zip) for
+               (claude-companion-v3.zip) for
                Chrome/Edge/Chromium (default)
   --firefox    Download the MV3 extension (.xpi) for Firefox ≥ 109
   --legacy     Download the MV2 extension (.zip) for older browsers
@@ -70,8 +70,8 @@ install_chrome() {
   local tmp
   tmp="$(mktemp -d)"
   trap 'rm -rf "$tmp"' EXIT
-  download "$ZIP_V3" "$tmp/claude-usage-v3.zip"
-  unzip -q -o "$tmp/claude-usage-v3.zip" -d "$dir"
+  download "$ZIP_V3" "$tmp/claude-companion-v3.zip"
+  unzip -q -o "$tmp/claude-companion-v3.zip" -d "$dir"
   log "Unpacked extension to $dir"
   cat <<EOF
 
@@ -88,13 +88,13 @@ install_firefox() {
   local dir="$DEST"
   [ -z "$dir" ] && dir="$HOME/Downloads"
   mkdir -p "$dir"
-  download "$XPI_V3" "$dir/claude-usage-v3.xpi"
+  download "$XPI_V3" "$dir/claude-companion-v3.xpi"
   cat <<EOF
 
 Next steps (Firefox ≥ 109):
   1. Open about:debugging#/runtime/this-firefox
   2. Click "Load Temporary Add-on…" and pick:
-       $dir/claude-usage-v3.xpi
+       $dir/claude-companion-v3.xpi
   For a permanent install, the .xpi must be signed — self-hosted unsigned
   extensions are not accepted by release Firefox.
 EOF
@@ -108,8 +108,8 @@ install_legacy() {
   local tmp
   tmp="$(mktemp -d)"
   trap 'rm -rf "$tmp"' EXIT
-  download "$ZIP_V2" "$tmp/claude-usage-v2.zip"
-  unzip -q -o "$tmp/claude-usage-v2.zip" -d "$dir"
+  download "$ZIP_V2" "$tmp/claude-companion-v2.zip"
+  unzip -q -o "$tmp/claude-companion-v2.zip" -d "$dir"
   log "Unpacked MV2 extension to $dir"
   cat <<EOF
 

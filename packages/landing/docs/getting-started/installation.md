@@ -5,7 +5,7 @@ order: 2
 
 # Installation
 
-Claude Usage Widget ships two manifest builds from the same source: **MV3** for
+Claude Companion ships two manifest builds from the same source: **MV3** for
 modern browsers and **MV2** for legacy Firefox.
 
 ## Install script (recommended)

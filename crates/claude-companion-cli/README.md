@@ -2,16 +2,16 @@
 
 The `claude-companion` binary (clap): `serve`, `keys`, `models`, `providers`,
 `setup` (alias `opencode`), `doctor`, `system` (hw specs + which embedded open
-models fit), `usage`, `quota`, `tui` (ratatui chat client over the
-in-process router — `src/tui/`). Thin CLI layer over `claude-companion-core`.
+models fit), `usage`, `quota`, `tui` (ratatui chat client over the in-process
+router — `src/tui/`). Thin CLI layer over `claude-companion-core`.
 `models --local` lists the static open-weight list embedded in core
 (`open_models.rs` + `open_models.json`).
 
 ## Purpose
 
-Command-line interface for the Claude Usage Widget local LLM proxy — serves
-an OpenAI-compatible `/v1` endpoint, manages provider keys, and configures
-agent integrations (Claude Code, Codex CLI, OpenCode).
+Command-line interface for the Claude Companion local LLM proxy — serves an
+OpenAI-compatible `/v1` endpoint, manages provider keys, and configures agent
+integrations (Claude Code, Codex CLI, OpenCode).
 
 ## Conventions
 

@@ -24,7 +24,7 @@ the
 
 ### Chromium — `.zip` (unpacked)
 
-1. Unzip `claude-usage-v3.zip` anywhere permanent.
+1. Unzip `claude-companion-v3.zip` anywhere permanent.
 2. `chrome://extensions` → Developer mode → **Load unpacked** → select the
    folder containing `manifest.json`.
 
@@ -35,7 +35,7 @@ the
 
 ### Firefox — `.zip` (MV2, legacy)
 
-1. Unzip `claude-usage-v2.zip`.
+1. Unzip `claude-companion-v2.zip`.
 2. `about:debugging` → **This Firefox** → **Load Temporary Add-on** → select
    `manifest.json`.
 

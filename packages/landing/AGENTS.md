@@ -48,8 +48,8 @@ pnpm run typecheck
 - Raster assets (`logo.png`, `og.png`, `favicon.ico`) are rendered from the SVG
   sources with `rsvg-convert`/`magick` — regenerate them when the SVGs change.
 - The extension lives in `packages/extensions/browsers`; release asset names on
-  the downloads page (`claude-usage-v{2,3}.{zip,xpi,crx}`) must match what the
-  extension packaging produces.
+  the downloads page (`claude-companion-v{2,3}.{zip,xpi,crx}`) must match what
+  the extension packaging produces.
 
 ## Validation
 

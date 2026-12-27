@@ -5,7 +5,7 @@ order: 21
 
 # Privacy
 
-Claude Usage Widget is local-only by design.
+Claude Companion is local-only by design.
 
 ## What it does
 

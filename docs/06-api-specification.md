@@ -2,19 +2,19 @@
 
 ## Claude usage API (consumed, not owned)
 
-- `GET /api/organizations` — list orgs; each has `uuid`/`id` and
-  `capabilities`.
-- `GET /api/organizations/{org}/usage` — returns the window schema;
-  paid plans populate `utilization`/`resets_at`, free plans return the
-  all-null template.
+- `GET /api/organizations` — list orgs; each has `uuid`/`id` and `capabilities`.
+- `GET /api/organizations/{org}/usage` — returns the window schema; paid plans
+  populate `utilization`/`resets_at`, free plans return the all-null template.
 
-## Extension message contract (`lib/messages.ts`)
+## Extension storage contract (`shared/messages.ts`)
 
-- Content → background/popup: usage refresh requests.
-- `UsageResponse`: `{ usage?: windows, notice?: string, error?: {stage,
-  status?, message} }`.
+- `storage.sync['enabled']` — boolean tracking toggle, default `true`.
+- No runtime message contract or background worker is needed: the content script
+  owns fetching and the floating widget communicates through a local
+  `claude-companion:refresh` DOM event.
 
 ## Errors
 
-`UsageError.stage` distinguishes `fetch` vs `parse`; parse errors embed a
-shape summary (top-level keys, per-window inner shape, org capabilities).
+`UsageError.stage` distinguishes `organizations`, `organization-id`, `usage`,
+and `parse`; parse errors embed a shape summary (top-level keys, per-window
+inner shape, org capabilities).

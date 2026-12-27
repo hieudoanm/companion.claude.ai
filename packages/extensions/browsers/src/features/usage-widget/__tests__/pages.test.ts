@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { isClaudeUrl } from './pages';
+import { isClaudeUrl } from '@/features/usage-widget/pages';
 
 describe('isClaudeUrl', () => {
   it('matches claude.ai and subdomains', () => {

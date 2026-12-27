@@ -7,7 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		2B0D3F2DC7F9ACABCB6BADE6 /* ClaudeUsageExtension.appex in Embed Dependencies */ = {isa = PBXBuildFile; fileRef = 15A80A7FEBA908B3C3790D7F /* ClaudeUsageExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		2B0D3F2DC7F9ACABCB6BADE6 /* ClaudeCompanionExtension.appex in Embed Dependencies */ = {isa = PBXBuildFile; fileRef = 15A80A7FEBA908B3C3790D7F /* ClaudeCompanionExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -16,7 +16,7 @@
 			containerPortal = 65038DD919B78672D25C1C19 /* Project object */;
 			proxyType = 1;
 			remoteGlobalIDString = 42CD0260B53A288BD74E8626;
-			remoteInfo = ClaudeUsageExtension;
+			remoteInfo = ClaudeCompanionExtension;
 		};
 /* End PBXContainerItemProxy section */
 
@@ -27,7 +27,7 @@
 			dstPath = "";
 			dstSubfolderSpec = 13;
 			files = (
-				2B0D3F2DC7F9ACABCB6BADE6 /* ClaudeUsageExtension.appex in Embed Dependencies */,
+				2B0D3F2DC7F9ACABCB6BADE6 /* ClaudeCompanionExtension.appex in Embed Dependencies */,
 			);
 			name = "Embed Dependencies";
 			runOnlyForDeploymentPostprocessing = 0;
@@ -35,8 +35,8 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
-		15A80A7FEBA908B3C3790D7F /* ClaudeUsageExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = ClaudeUsageExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
-		3DDB3669F215EFC0C1958C20 /* ClaudeUsage.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ClaudeUsage.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		15A80A7FEBA908B3C3790D7F /* ClaudeCompanionExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = ClaudeCompanionExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		3DDB3669F215EFC0C1958C20 /* ClaudeCompanion.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ClaudeCompanion.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -45,7 +45,7 @@
 			membershipExceptions = (
 				.gitkeep,
 			);
-			target = 42CD0260B53A288BD74E8626 /* ClaudeUsageExtension */;
+			target = 42CD0260B53A288BD74E8626 /* ClaudeCompanionExtension */;
 		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
@@ -97,8 +97,8 @@
 		DE040C3B31A66879A643C28A /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				3DDB3669F215EFC0C1958C20 /* ClaudeUsage.app */,
-				15A80A7FEBA908B3C3790D7F /* ClaudeUsageExtension.appex */,
+				3DDB3669F215EFC0C1958C20 /* ClaudeCompanion.app */,
+				15A80A7FEBA908B3C3790D7F /* ClaudeCompanionExtension.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -106,9 +106,9 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		42CD0260B53A288BD74E8626 /* ClaudeUsageExtension */ = {
+		42CD0260B53A288BD74E8626 /* ClaudeCompanionExtension */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 1332DDACCA5805A68670EFCD /* Build configuration list for PBXNativeTarget "ClaudeUsageExtension" */;
+			buildConfigurationList = 1332DDACCA5805A68670EFCD /* Build configuration list for PBXNativeTarget "ClaudeCompanionExtension" */;
 			buildPhases = (
 				B0B88D3DF0B3A7EDFA40AB65 /* Sources */,
 				AEAF121C714A3FE236731735 /* Resources */,
@@ -121,16 +121,16 @@
 				CCD2374353EFB6F33B1ECBF8 /* Handler */,
 				7EE2A606F4102BABC94F0972 /* Resources */,
 			);
-			name = ClaudeUsageExtension;
+			name = ClaudeCompanionExtension;
 			packageProductDependencies = (
 			);
-			productName = ClaudeUsageExtension;
-			productReference = 15A80A7FEBA908B3C3790D7F /* ClaudeUsageExtension.appex */;
+			productName = ClaudeCompanionExtension;
+			productReference = 15A80A7FEBA908B3C3790D7F /* ClaudeCompanionExtension.appex */;
 			productType = "com.apple.product-type.app-extension";
 		};
-		FCD643E83F9907C0D1AFF05E /* ClaudeUsage */ = {
+		FCD643E83F9907C0D1AFF05E /* ClaudeCompanion */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 78FFC4369CA5357E81B68B17 /* Build configuration list for PBXNativeTarget "ClaudeUsage" */;
+			buildConfigurationList = 78FFC4369CA5357E81B68B17 /* Build configuration list for PBXNativeTarget "ClaudeCompanion" */;
 			buildPhases = (
 				0879BCB003A66A2E5A5E923C /* Sources */,
 				93F8577ADA890DBFF21FF55F /* Resources */,
@@ -144,11 +144,11 @@
 			fileSystemSynchronizedGroups = (
 				76E81C642E1CB798DC2C6D55 /* App */,
 			);
-			name = ClaudeUsage;
+			name = ClaudeCompanion;
 			packageProductDependencies = (
 			);
-			productName = ClaudeUsage;
-			productReference = 3DDB3669F215EFC0C1958C20 /* ClaudeUsage.app */;
+			productName = ClaudeCompanion;
+			productReference = 3DDB3669F215EFC0C1958C20 /* ClaudeCompanion.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -162,7 +162,7 @@
 				TargetAttributes = {
 				};
 			};
-			buildConfigurationList = AE9F6626FC7AB451FE2D9D95 /* Build configuration list for PBXProject "ClaudeUsage" */;
+			buildConfigurationList = AE9F6626FC7AB451FE2D9D95 /* Build configuration list for PBXProject "ClaudeCompanion" */;
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
@@ -176,8 +176,8 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				FCD643E83F9907C0D1AFF05E /* ClaudeUsage */,
-				42CD0260B53A288BD74E8626 /* ClaudeUsageExtension */,
+				FCD643E83F9907C0D1AFF05E /* ClaudeCompanion */,
+				42CD0260B53A288BD74E8626 /* ClaudeCompanionExtension */,
 			);
 		};
 /* End PBXProject section */
@@ -219,7 +219,7 @@
 /* Begin PBXTargetDependency section */
 		CCF37796A105F4CCF1A2ED69 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			target = 42CD0260B53A288BD74E8626 /* ClaudeUsageExtension */;
+			target = 42CD0260B53A288BD74E8626 /* ClaudeCompanionExtension */;
 			targetProxy = 7062231416A2437EE6E285E1 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
@@ -355,8 +355,8 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = "com.hieudoan.claude-usage";
-				PRODUCT_NAME = "Claude Usage";
+				PRODUCT_BUNDLE_IDENTIFIER = "com.hieudoan.claude-companion";
+				PRODUCT_NAME = "Claude Companion";
 				SDKROOT = macosx;
 			};
 			name = Release;
@@ -371,8 +371,8 @@
 					"@executable_path/../Frameworks",
 					"@executable_path/../../../../Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = "com.hieudoan.claude-usage.extension";
-				PRODUCT_NAME = "Claude Usage Extension";
+				PRODUCT_BUNDLE_IDENTIFIER = "com.hieudoan.claude-companion.extension";
+				PRODUCT_NAME = "Claude Companion Extension";
 				SDKROOT = macosx;
 			};
 			name = Release;
@@ -388,8 +388,8 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = "com.hieudoan.claude-usage";
-				PRODUCT_NAME = "Claude Usage";
+				PRODUCT_BUNDLE_IDENTIFIER = "com.hieudoan.claude-companion";
+				PRODUCT_NAME = "Claude Companion";
 				SDKROOT = macosx;
 			};
 			name = Debug;
@@ -404,8 +404,8 @@
 					"@executable_path/../Frameworks",
 					"@executable_path/../../../../Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = "com.hieudoan.claude-usage.extension";
-				PRODUCT_NAME = "Claude Usage Extension";
+				PRODUCT_BUNDLE_IDENTIFIER = "com.hieudoan.claude-companion.extension";
+				PRODUCT_NAME = "Claude Companion Extension";
 				SDKROOT = macosx;
 			};
 			name = Debug;
@@ -413,7 +413,7 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		1332DDACCA5805A68670EFCD /* Build configuration list for PBXNativeTarget "ClaudeUsageExtension" */ = {
+		1332DDACCA5805A68670EFCD /* Build configuration list for PBXNativeTarget "ClaudeCompanionExtension" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				E70937240E9667621E4BEDB7 /* Debug */,
@@ -422,7 +422,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
 		};
-		78FFC4369CA5357E81B68B17 /* Build configuration list for PBXNativeTarget "ClaudeUsage" */ = {
+		78FFC4369CA5357E81B68B17 /* Build configuration list for PBXNativeTarget "ClaudeCompanion" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				A79D550842E0D4E25774124B /* Debug */,
@@ -431,7 +431,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
 		};
-		AE9F6626FC7AB451FE2D9D95 /* Build configuration list for PBXProject "ClaudeUsage" */ = {
+		AE9F6626FC7AB451FE2D9D95 /* Build configuration list for PBXProject "ClaudeCompanion" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				2D5D20BB7FA5D8B2008CDC53 /* Debug */,

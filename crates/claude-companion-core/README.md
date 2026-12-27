@@ -16,22 +16,22 @@ $CODEX_HOME/config.toml managed block + .env key), `paths.rs` (XDG dirs),
 
 ## Purpose
 
-Core library for the Claude Usage Widget local LLM proxy — aggregates
-free-tier LLM providers behind a localhost `/v1` endpoint for use with
-Claude Code, Codex CLI, and OpenCode.
+Core library for the Claude Companion local LLM proxy — aggregates free-tier LLM
+providers behind a localhost `/v1` endpoint for use with Claude Code, Codex CLI,
+and OpenCode.
 
 ## Conventions
 
-- Loopback only — the proxy holds plaintext keys; never bind a public
-  interface by default.
+- Loopback only — the proxy holds plaintext keys; never bind a public interface
+  by default.
 - Provider registry entries must speak OpenAI Chat Completions + `/models`
   natively. Non-OpenAI dialects need a dedicated adapter, not a registry entry.
 - Key material never appears in logs, errors, or `bench_key` fingerprints.
-- OpenCode's config schema is strict: `provider.<id>.options.apiKey` must be
-  a string or absent — `null` gets the whole provider skipped.
-- `anthropic.rs` and `responses.rs` always call upstreams non-streaming
-  and re-emit buffered replies as client-format SSE when `stream: true` —
-  don't "optimize" them into pass-through streams or failover/benching breaks.
+- OpenCode's config schema is strict: `provider.<id>.options.apiKey` must be a
+  string or absent — `null` gets the whole provider skipped.
+- `anthropic.rs` and `responses.rs` always call upstreams non-streaming and
+  re-emit buffered replies as client-format SSE when `stream: true` — don't
+  "optimize" them into pass-through streams or failover/benching breaks.
 - `models/` prefix stripping for Google happens in `catalog.rs` —
   `upstream_model` preserves the real upstream id.
 
@@ -45,6 +45,7 @@ cargo fmt -p claude-companion-core -- --check
 
 ## Validation
 
-`cargo test -p claude-companion-core`; workspace clippy `-D warnings` + fmt clean.
+`cargo test -p claude-companion-core`; workspace clippy `-D warnings` + fmt
+clean.
 
 See [`AGENTS.md`](AGENTS.md) for the full implementation contract.

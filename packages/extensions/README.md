@@ -1,10 +1,9 @@
 # packages/extensions — Claude Companion browser extension
 
 `@claudeai/browser` — browser extension for [claude.ai](https://claude.ai)
-showing plan usage (5-hour session and weekly windows) in a floating widget,
-fed by the same-origin usage API. TypeScript, MV3 (Chromium) + V2 (Firefox)
-from one sourcebase, webpack dual build, vitest. See `browsers/AGENTS.md` for
-details.
+showing plan usage (5-hour session and weekly windows) in a floating widget, fed
+by the same-origin usage API. TypeScript, MV3 (Chromium) + V2 (Firefox) from one
+sourcebase, webpack dual build, vitest. See `browsers/AGENTS.md` for details.
 
 ## Features
 
@@ -14,13 +13,15 @@ details.
 
 ## Layout
 
-- `browsers/src/content/index.ts` — content script entry
-- `browsers/src/popup/index.ts` — popup UI
+- `browsers/src/content/index.ts` — content script entry (the only entry; no
+  toolbar popup)
 - `browsers/src/features/usage-widget/` — `usage.ts` (same-origin API chain),
-  `widget.ts` (shadow-DOM widget), `pages.ts` (URL predicate)
-- `browsers/src/shared/` — `messages.ts` action constants/types, `logger.ts`
-- `browsers/dist/v2` + `dist/v3` — built bundles; `download/` — packaged
-  `claude-usage-v{2,3}.{zip,xpi,crx}` artifacts
+  `widget.ts` (shadow-DOM floating widget/control panel), `pages.ts` (URL
+  predicate)
+- `browsers/src/shared/` — `messages.ts` storage constants/types, `logger.ts`
+- `browsers/dist/v2` + `dist/v3` — built bundles; `download/v{2,3}` — packaged
+  `claude-companion.{zip,xpi,crx}` artifacts (renamed to
+  `claude-companion-v{2,3}.{zip,xpi,crx}` for releases)
 
 ## Commands
 
@@ -34,8 +35,8 @@ make lint && make zip|xpi|crx   # web-ext lint + package artifacts
 
 ## Conventions
 
-- Usage data comes only from claude.ai's same-origin API — no backend, no
-  token handling, no remote endpoints.
+- Usage data comes only from claude.ai's same-origin API — no backend, no token
+  handling, no remote endpoints.
 - Widget UI renders inside a shadow root; keep styling self-contained.
-- Artifact names `claude-usage-v{2,3}.{zip,xpi,crx}` are a contract shared
+- Artifact names `claude-companion-v{2,3}.{zip,xpi,crx}` are a contract shared
   with `scripts/install*.sh` and the landing downloads page.

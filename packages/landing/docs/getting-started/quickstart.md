@@ -23,14 +23,14 @@ The script detects your browser and installs the right build — Chromium MV3
 1. Open [claude.ai](https://claude.ai) and sign in.
 2. A small pill widget appears pinned to the **top-right** of the page, showing
    your current usage at a glance.
-3. Click the pill to expand it — per-window percentage, progress bar, and reset
-   countdown for both the 5-hour session and weekly limits.
+3. Click the pill to expand it — per-window percentage, progress bar, reset
+   countdown, refresh, and tracking toggle.
 
 The widget refreshes automatically every 5 minutes and whenever you refocus the
-tab. Click the refresh button inside the widget (or **Refresh** in the toolbar
-popup) to force an update.
+tab. Click **Refresh usage** inside the expanded widget to force an update.
 
 ## Turn it off
 
-Click the extension icon → uncheck **Enabled**, or toggle it off in the popup.
-The widget unmounts immediately; the setting syncs via `storage.sync`.
+Expand the widget and uncheck **Enable usage tracking**. Fetching stops and the
+pill changes to `Claude · off`; it stays visible so you can turn tracking back
+on. The setting syncs via `storage.sync`.

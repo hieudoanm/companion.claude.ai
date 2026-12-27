@@ -47,7 +47,7 @@ const STEPS = [
   {
     title: 'Install the extension',
     body: 'Grab the Chromium or Firefox build from the downloads page — or load the source build unpacked in developer mode.',
-    snippet: 'claude-usage → chrome://extensions → Load unpacked',
+    snippet: 'claude-companion → chrome://extensions → Load unpacked',
   },
   {
     title: 'Open claude.ai',
@@ -87,7 +87,7 @@ const WidgetCard: FC = () => (
       </div>
       <div className="min-w-0">
         <p className="text-base-content m-0 truncate text-base font-bold">
-          Claude Usage
+          Claude Companion
         </p>
         <p className="text-base-content/50 m-0 truncate font-mono text-xs">
           widget · claude.ai
@@ -145,7 +145,7 @@ const HomePage: NextPage = () => (
   <main>
     <Hero
       title="Know your Claude limits before you hit them."
-      description="Claude Usage Widget is a free, open-source browser extension that shows your Claude plan usage — the 5-hour session window and the weekly allowance — in a floating widget on claude.ai."
+      description="Claude Companion is a free, open-source browser extension that shows your Claude plan usage — the 5-hour session window and the weekly allowance — in a floating widget on claude.ai."
       primary={{ label: 'Download the extension', href: '/downloads/' }}
       secondary={{ label: 'View source', href: GITHUB, external: true }}
       stats={[
@@ -206,7 +206,7 @@ const HomePage: NextPage = () => (
 
     <CTA
       title="Stop guessing at your limits."
-      description="Install Claude Usage Widget and the next time you open claude.ai, your remaining allowance is already on screen."
+      description="Install Claude Companion and the next time you open claude.ai, your remaining allowance is already on screen."
       primary={{ label: 'Get the extension', href: '/downloads/' }}
       secondary={{ label: 'View source', href: GITHUB, external: true }}
     />

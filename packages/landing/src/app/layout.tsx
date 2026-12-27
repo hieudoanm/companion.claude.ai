@@ -24,12 +24,12 @@ const NAV_LINKS = [
 ];
 
 const DESCRIPTION =
-  'Claude Usage Widget — a free, open-source browser extension that shows your Claude plan usage (5-hour session and weekly windows) in a floating widget on claude.ai. Manifest V2 and V3 builds for Chromium and Firefox.';
+  'Claude Companion — a free, open-source browser extension that shows your Claude plan usage (5-hour session and weekly windows) in a floating widget on claude.ai. Manifest V2 and V3 builds for Chromium and Firefox.';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://hieudoanm.github.io/companion.claude.ai/'),
   title: {
-    default: 'Claude Companion — Claude Usage Widget',
+    default: 'Claude Companion',
     template: '%s — Claude Companion',
   },
   description: DESCRIPTION,
@@ -46,7 +46,7 @@ export const metadata: Metadata = {
   openGraph: {
     siteName: 'Claude Companion',
     type: 'website',
-    title: 'Claude Companion — Claude Usage Widget',
+    title: 'Claude Companion',
     description: DESCRIPTION,
     url: 'https://hieudoanm.github.io/companion.claude.ai/',
     images: ['/og.png'],
@@ -71,7 +71,7 @@ const JSON_LD = {
     },
     {
       '@type': 'WebApplication',
-      name: 'Claude Usage Widget',
+      name: 'Claude Companion',
       applicationCategory: 'BrowserApplication',
       operatingSystem: 'Chrome, Edge, Firefox',
       description:
@@ -107,7 +107,7 @@ const RootLayout: FC<RootLayoutProps> = ({ children }) => (
       {children}
       <Footer
         name="Claude Companion"
-        tagline="Claude Usage Widget · MIT licensed"
+        tagline="Claude Companion extension · MIT licensed"
         githubUrl={GITHUB}
       />
     </body>

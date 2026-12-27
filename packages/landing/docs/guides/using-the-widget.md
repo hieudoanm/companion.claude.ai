@@ -13,33 +13,30 @@ opening anything.
 
 ## Expanded view
 
-Click the pill to expand the widget. You get, per window:
+Click the pill to expand the popup-styled control panel. You get, per window:
 
 - **Percentage used** for the 5-hour session window and the weekly window
 - A **progress bar** filling as you consume quota
 - A **reset countdown** — when each window rolls over
 
-Click again (or the collapse control) to shrink it back to the pill.
+The panel also includes the enablement toggle, manual refresh button, status
+line, and a short "How it works" card. Click the pill again to shrink it back.
 
 ## Refreshing
 
 Usage updates happen automatically:
 
 - every **5 minutes** while the tab is open,
-- when you **refocus the tab** (visibility change),
-- on demand via the **refresh button inside the widget**, or
-- **Refresh** in the toolbar popup.
-
-The popup also shows the full usage details — percentages, reset times — in a
-roomier layout than the widget.
+- when you **refocus the tab** (visibility change), and
+- on demand via **Refresh usage** inside the expanded widget.
 
 ## Enable / disable
 
-The popup toggle controls the widget: unchecking **Enabled** unmounts it
-immediately and removes the pill from claude.ai. The flag lives in
-`storage.sync`, so it persists and syncs across your browsers. The content
-script listens for `storage.onChanged`, so toggling in one window takes effect
-everywhere without a reload.
+The **Enable usage tracking** toggle lives inside the expanded widget. Turning
+it off stops API refreshes and clears the displayed usage; the collapsed pill
+remains as `Claude · off` so you can turn tracking back on without a toolbar
+popup. The flag lives in `storage.sync`, so it persists and syncs across your
+browsers, and `storage.onChanged` applies it to every open claude.ai window.
 
 ## Where it appears
 

@@ -5,18 +5,18 @@ order: 20
 
 # Architecture
 
-Claude Usage Widget is a small Manifest V3/V2 extension — two entries, one
+Claude Companion is a small Manifest V3/V2 extension — one content entry, one
 same-origin API chain, no build-time framework.
 
-## Entries
+## Entry
 
-| Entry     | Role                                                                                                 |
-| --------- | ---------------------------------------------------------------------------------------------------- |
-| `content` | Runs only on claude.ai: fetches usage, mounts the shadow-DOM widget, handles refresh + toggle events |
-| `popup`   | Toolbar UI: full usage details, manual refresh, enable/disable toggle                                |
+| Entry     | Role                                                                                                         |
+| --------- | ------------------------------------------------------------------------------------------------------------ |
+| `content` | Runs only on claude.ai: fetches usage, mounts the shadow-DOM floating widget, handles refresh/toggle/storage |
 
-There is no background service worker doing work — the content script owns the
-feature end to end.
+There is no toolbar popup and no background service worker doing work — the
+content script owns the feature end to end, and the expanded floating widget
+exposes the controls in-page.
 
 ## Usage API chain (`features/usage-widget/usage.ts`)
 
@@ -39,28 +39,33 @@ unit-testable under vitest.
 
 - Renders inside a **shadow root** — immune to claude.ai's CSS, and its styles
   can't leak out. All widget styling lives in a `STYLES` string.
+- The collapsed pill summarizes usage; the expanded popup-styled panel shows
+  detailed rows, reset times, the enablement toggle, manual refresh, status, and
+  usage notes.
 - URL gating lives in `pages.ts` — a predicate deciding which claude.ai paths
   get the widget.
-- Refresh triggers: 5-minute interval, `visibilitychange` (tab refocus), an
-  in-widget refresh button (`REFRESH_EVENT`), and the popup's
-  `REFRESH_USAGE_ACTION` message.
+- Refresh triggers: 5-minute interval, `visibilitychange` (tab refocus), and the
+  in-widget refresh button (`REFRESH_EVENT`).
 
-## Messages (`shared/messages.ts`)
+## Storage (`shared/messages.ts`)
 
-Content script and popup share action constants — refresh requests and the
-enabled flag never use string literals. The toggle is `storage.sync['enabled']`
-(default on); the content script mounts/unmounts the widget on
-`storage.onChanged`, so one toggle controls every window.
+The enabled flag is `storage.sync['enabled']` (default on) and never uses a
+string literal outside the shared module. Because there is no popup, disabling
+tracking stops API fetching and clears the displayed usage but leaves the
+collapsed widget mounted — otherwise there would be no in-page control left to
+turn it back on. `storage.onChanged` keeps every claude.ai window in sync.
 
 ## Builds
 
 One TypeScript source, webpack dual build: `dist/v3` (MV3) and `dist/v2` (MV2
-for legacy Firefox). `make package` emits `claude-usage-v{2,3}.{zip,xpi,crx}`;
-`make lint` runs `web-ext lint` on both.
+for legacy Firefox). `make package` emits `download/v{2,3}/claude-companion`
+zip/xpi/crx artifacts, which CI renames to the release contract
+`claude-companion-v{2,3}.{zip,xpi,crx}`; `make lint` runs `web-ext lint` on both
+builds.
 
 ## Permissions surface
 
 - Host permissions: `claude.ai` / `*.claude.ai` only.
-- APIs used: `storage`, `tabs`/`scripting` for message routing.
+- APIs used: `storage` only.
 - **No external requests** — the only network traffic is the same-origin usage
   API on the claude.ai tab you're already viewing.

@@ -1,4 +1,4 @@
-name: ClaudeUsage
+name: ClaudeCompanion
 options:
   bundleIdPrefix: com.hieudoan
   developmentLanguage: en
@@ -10,25 +10,25 @@ settings:
     SWIFT_VERSION: '5.0'
     MACOSX_DEPLOYMENT_TARGET: '13.0'
 targets:
-  ClaudeUsage:
+  ClaudeCompanion:
     type: application
     platform: macOS
     sources:
       - path: App
         type: syncedFolder
     dependencies:
-      - target: ClaudeUsageExtension
+      - target: ClaudeCompanionExtension
         embed: true
         link: false
         copy:
           destination: plugins
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.hieudoan.claude-usage
-        PRODUCT_NAME: Claude Usage
+        PRODUCT_BUNDLE_IDENTIFIER: com.hieudoan.claude-companion
+        PRODUCT_NAME: Claude Companion
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.utilities
-  ClaudeUsageExtension:
+  ClaudeCompanionExtension:
     type: app-extension
     platform: macOS
     sources:
@@ -42,12 +42,12 @@ targets:
           - icons
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.hieudoan.claude-usage.extension
-        PRODUCT_NAME: Claude Usage Extension
+        PRODUCT_BUNDLE_IDENTIFIER: com.hieudoan.claude-companion.extension
+        PRODUCT_NAME: Claude Companion Extension
         INFOPLIST_FILE: Extension/Info.plist
 schemes:
-  ClaudeUsage:
+  ClaudeCompanion:
     build:
       targets:
-        ClaudeUsage: all
-        ClaudeUsageExtension: all
+        ClaudeCompanion: all
+        ClaudeCompanionExtension: all

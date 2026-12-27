@@ -26,12 +26,12 @@ usage() {
 Usage: install-local.sh [--chrome|--firefox|--legacy|--cli|--all] [DEST]
 
   --chrome     Build the MV3 extension and unpack
-               download/v3/claude-usage.zip for
+               download/v3/claude-companion.zip for
                Chrome/Edge/Chromium (default)
   --firefox    Build the MV3 extension and install
-               download/v3/claude-usage.xpi for Firefox ≥ 109
+               download/v3/claude-companion.xpi for Firefox ≥ 109
   --legacy     Build the MV2 extension and unpack
-               download/v2/claude-usage.zip for older browsers
+               download/v2/claude-companion.zip for older browsers
   --cli        Build the claude-companion CLI (cargo release) and
                install it to DEST (default ~/.local/bin)
   --all        Build and install both --chrome and --firefox
@@ -70,9 +70,9 @@ build_extension() {
   log "Building extension package (webpack + dist + artifacts)"
   # Add the package's node_modules/.bin to PATH so make can find tsc, webpack, etc.
   (cd "$BROWSER_DIR" && PATH="$BROWSER_DIR/node_modules/.bin:$PATH" make package)
-  local xpi_v3="$BROWSER_DIR/download/v3/claude-usage.xpi"
-  local zip_v3="$BROWSER_DIR/download/v3/claude-usage.zip"
-  local zip_v2="$BROWSER_DIR/download/v2/claude-usage.zip"
+  local xpi_v3="$BROWSER_DIR/download/v3/claude-companion.xpi"
+  local zip_v3="$BROWSER_DIR/download/v3/claude-companion.zip"
+  local zip_v2="$BROWSER_DIR/download/v2/claude-companion.zip"
   [[ -f "$xpi_v3" ]] || die "Expected $xpi_v3 after make package"
   [[ -f "$zip_v3" ]] || die "Expected $zip_v3 after make package"
   [[ -f "$zip_v2" ]] || die "Expected $zip_v2 after make package"
@@ -84,7 +84,7 @@ install_chrome() {
   local dir="$DEST"
   [ -z "$dir" ] && dir="$HOME/.local/share/claude.ai/chrome-extension"
   mkdir -p "$dir"
-  unzip -q -o "$BROWSER_DIR/download/v3/claude-usage.zip" -d "$dir"
+  unzip -q -o "$BROWSER_DIR/download/v3/claude-companion.zip" -d "$dir"
   log "Unpacked extension to $dir"
   cat <<EOF
 
@@ -102,15 +102,15 @@ install_firefox() {
   local dir="$DEST"
   [ -z "$dir" ] && dir="$HOME/Downloads"
   mkdir -p "$dir"
-  cp "$BROWSER_DIR/download/v3/claude-usage.xpi" \
-    "$dir/claude-usage-v3.xpi"
-  log "Installed $dir/claude-usage-v3.xpi"
+  cp "$BROWSER_DIR/download/v3/claude-companion.xpi" \
+    "$dir/claude-companion-v3.xpi"
+  log "Installed $dir/claude-companion-v3.xpi"
   cat <<EOF
 
 Next steps (Firefox ≥ 109):
   1. Open about:debugging#/runtime/this-firefox
   2. Click "Load Temporary Add-on…" and pick:
-       $dir/claude-usage-v3.xpi
+       $dir/claude-companion-v3.xpi
   For a permanent install, the .xpi must be signed — self-hosted unsigned
   extensions are not accepted by release Firefox.
 EOF
@@ -122,7 +122,7 @@ install_legacy() {
   local dir="$DEST"
   [ -z "$dir" ] && dir="$HOME/.local/share/claude.ai/legacy-extension"
   mkdir -p "$dir"
-  unzip -q -o "$BROWSER_DIR/download/v2/claude-usage.zip" -d "$dir"
+  unzip -q -o "$BROWSER_DIR/download/v2/claude-companion.zip" -d "$dir"
   log "Unpacked MV2 extension to $dir"
   cat <<EOF
 

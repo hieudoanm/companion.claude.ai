@@ -18,7 +18,7 @@ import type {
 export const metadata: Metadata = {
   title: 'Downloads',
   description:
-    'Download Claude Usage Widget — the free, open-source browser extension that shows your Claude plan usage — and the claude-companion CLI for Claude Code and OpenCode, both part of Claude Companion.',
+    'Download Claude Companion — the free, open-source browser extension for Claude plan usage — and the claude-companion CLI for Claude Code and OpenCode.',
   alternates: { canonical: '/downloads/' },
 };
 
@@ -30,8 +30,8 @@ const EXTENSION_CELLS: DownloadCell[] = [
     icon: PiGoogleChromeLogo,
     desc: 'Chrome, Edge, Brave, Arc — Manifest V3 build.',
     assets: [
-      { label: '.crx', href: `${RELEASES}/claude-usage-v3.crx` },
-      { label: '.zip', href: `${RELEASES}/claude-usage-v3.zip` },
+      { label: '.crx', href: `${RELEASES}/claude-companion-v3.crx` },
+      { label: '.zip', href: `${RELEASES}/claude-companion-v3.zip` },
     ],
   },
   {
@@ -39,8 +39,8 @@ const EXTENSION_CELLS: DownloadCell[] = [
     icon: FaFirefox,
     desc: 'Firefox and other WebExtensions-compatible browsers — Manifest V2 build.',
     assets: [
-      { label: '.xpi', href: `${RELEASES}/claude-usage-v2.xpi` },
-      { label: '.zip', href: `${RELEASES}/claude-usage-v2.zip` },
+      { label: '.xpi', href: `${RELEASES}/claude-companion-v2.xpi` },
+      { label: '.zip', href: `${RELEASES}/claude-companion-v2.zip` },
     ],
   },
   {
@@ -50,7 +50,7 @@ const EXTENSION_CELLS: DownloadCell[] = [
     assets: [
       {
         label: '.zip',
-        href: `${RELEASES}/claude-usage-safari.zip`,
+        href: `${RELEASES}/claude-companion-safari.zip`,
       },
     ],
   },
@@ -140,7 +140,7 @@ const INSTALL_CLI = `${INSTALL_SH} -s -- --cli`;
 const Downloads: FC = () => (
   <DownloadsTemplate
     title="Downloads"
-    tagline="Claude Usage Widget — a free, open-source browser extension that shows your Claude plan usage — plus the claude-companion CLI, a local proxy that puts free-tier LLM providers behind Claude Code and OpenCode."
+    tagline="Claude Companion — a free, open-source browser extension that shows your Claude plan usage — plus the claude-companion CLI, a local proxy that puts free-tier LLM providers behind Claude Code and OpenCode."
     releaseUrl={`${REPO}/releases/latest`}
     sections={SECTIONS}
     panels={[

@@ -5,8 +5,8 @@ import {
   fetchUsageResult,
   parseUsage,
   parseUtilization,
-} from './usage';
-import type { FetchLike } from './usage';
+} from '@/features/usage-widget/usage';
+import type { FetchLike } from '@/features/usage-widget/usage';
 
 const jsonResponse = (body: unknown, ok = true) =>
   Promise.resolve({ ok, json: () => Promise.resolve(body) });
@@ -249,5 +249,122 @@ describe('fetchUsageResult', () => {
     const result = await fetchUsageResult(fetchImpl);
     expect(result.error?.stage).toBe('parse');
     expect(result.error?.message).toContain('something_new');
+  });
+});
+
+describe('fetchUsageResult edge cases', () => {
+  it('reports non-JSON organizations responses', async () => {
+    const fetchImpl: FetchLike = () =>
+      Promise.resolve({
+        ok: true,
+        json: () => Promise.reject(new Error('bad json')),
+      });
+
+    const result = await fetchUsageResult(fetchImpl);
+    expect(result.error).toMatchObject({
+      stage: 'organizations',
+      message: 'organizations response was not JSON',
+    });
+  });
+
+  it('continues after a rejected usage request and reports the final failure', async () => {
+    const calls: string[] = [];
+    const fetchImpl: FetchLike = (input) => {
+      calls.push(input);
+      if (input === '/api/organizations') {
+        return jsonResponse([{ uuid: 'org-a' }, { uuid: 'org-b' }]);
+      }
+      return Promise.reject(new Error('network down'));
+    };
+
+    const result = await fetchUsageResult(fetchImpl);
+    expect(calls).toEqual([
+      '/api/organizations',
+      '/api/organizations/org-a/usage',
+      '/api/organizations/org-b/usage',
+    ]);
+    expect(result.error?.stage).toBe('usage');
+    expect(result.error?.message).toContain('network down');
+  });
+
+  it('reports non-JSON usage responses after trying every org', async () => {
+    const fetchImpl: FetchLike = (input) =>
+      input === '/api/organizations'
+        ? jsonResponse([{ uuid: 'org-a' }])
+        : Promise.resolve({
+            ok: true,
+            json: () => Promise.reject(new Error('bad usage json')),
+          });
+
+    const result = await fetchUsageResult(fetchImpl);
+    expect(result.error).toMatchObject({
+      stage: 'usage',
+      message: 'usage response was not JSON',
+    });
+  });
+
+  it('accepts numeric ids from an organizations envelope and encodes them', async () => {
+    const calls: string[] = [];
+    const fetchImpl: FetchLike = (input) => {
+      calls.push(input);
+      return input === '/api/organizations'
+        ? jsonResponse({ organizations: [{ id: 12345 }] })
+        : jsonResponse({ five_hour: { utilization: 0.01 } });
+    };
+
+    const result = await fetchUsageResult(fetchImpl);
+    expect(calls[1]).toBe('/api/organizations/12345/usage');
+    expect(result.data?.windows[0].percent).toBe(1);
+  });
+
+  it('prefers organizations with chat capability before cookie matches', async () => {
+    document.cookie = 'lastActiveOrg=org-cookie';
+    const calls: string[] = [];
+    const fetchImpl: FetchLike = (input) => {
+      calls.push(input);
+      if (input === '/api/organizations') {
+        return jsonResponse([
+          { uuid: 'org-plain' },
+          { uuid: 'org-cookie' },
+          { uuid: 'org-chat', capabilities: ['chat'] },
+        ]);
+      }
+      return jsonResponse({ unexpected: true });
+    };
+
+    await fetchUsageResult(fetchImpl);
+    expect(calls[1]).toBe('/api/organizations/org-chat/usage');
+    expect(calls[2]).toBe('/api/organizations/org-cookie/usage');
+    expect(calls[3]).toBe('/api/organizations/org-plain/usage');
+    document.cookie = 'lastActiveOrg=; expires=Thu, 01 Jan 1970 00:00:00 GMT';
+  });
+
+  it('caps utilization at 100 and accepts alternate percentage field names', () => {
+    expect(parseUtilization(150)).toBe(100);
+    const windows = parseUsage({
+      usage: {
+        seven_day: { percentage: 0.875, resetsAt: '2999-01-01T00:00:00Z' },
+      },
+    });
+    expect(windows[0]).toMatchObject({
+      percent: 87.5,
+      resetsAt: '2999-01-01T00:00:00Z',
+    });
+  });
+
+  it('summarizes array and empty-object payload shapes in errors', async () => {
+    const arrayFetch: FetchLike = (input) =>
+      input === '/api/organizations'
+        ? jsonResponse([{ uuid: 'org-a' }])
+        : jsonResponse([]);
+    const arrayResult = await fetchUsageResult(arrayFetch);
+    expect(arrayResult.error?.message).toContain('array[0]');
+
+    const emptyFetch: FetchLike = (input) =>
+      input === '/api/organizations'
+        ? jsonResponse([{ uuid: 'org-a' }])
+        : jsonResponse({});
+    const emptyResult = await fetchUsageResult(emptyFetch);
+    expect(emptyResult.error?.message).toContain('empty object');
   });
 });

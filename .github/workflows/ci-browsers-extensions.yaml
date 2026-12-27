@@ -13,7 +13,9 @@ permissions:
   workflow_dispatch:
 
 concurrency:
-  group: ci-browsers-extensions-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  group:
+    ci-browsers-extensions-${{ github.workflow }}-${{
+    github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -83,25 +85,25 @@ jobs:
         working-directory: packages/extensions/browsers
         run: pnpm build
 
-      # Requires macOS + Xcode — produces download/claude-usage-safari.zip
+      # Requires macOS + Xcode — produces download/claude-companion-safari.zip
       # (<App>.app with the .appex in PlugIns, ad-hoc signed).
       - name: Package Safari extension
         working-directory: packages/extensions/browsers
         run: make safari
 
-      # Rename to claude-usage-v{2,3}.<ext> — the names the landing
+      # Rename to claude-companion-v{2,3}.<ext> — the names the landing
       # downloads page and scripts/install.sh expect on the release.
       - name: Stage release artifacts
         run: |
           mkdir -p release
           for v in v2 v3; do
             for ext in zip xpi crx; do
-              src="packages/extensions/browsers/download/$v/claude-usage.$ext"
-              [ -f "$src" ] && cp "$src" "release/claude-usage-$v.$ext"
+              src="packages/extensions/browsers/download/$v/claude-companion.$ext"
+              [ -f "$src" ] && cp "$src" "release/claude-companion-$v.$ext"
             done
           done
-          src="packages/extensions/browsers/download/claude-usage-safari.zip"
-          [ -f "$src" ] && cp "$src" "release/claude-usage-safari.zip"
+          src="packages/extensions/browsers/download/claude-companion-safari.zip"
+          [ -f "$src" ] && cp "$src" "release/claude-companion-safari.zip"
           ls -la release/
 
       - name: Upload extension build

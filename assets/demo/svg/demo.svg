@@ -12,7 +12,7 @@
   </g>
   <g opacity="0">
     <animate attributeName="opacity" from="0" to="1" begin="1.15s" dur="0.25s" fill="freeze"/>
-    <text x="44" y="158" fill="#9ca3af">[INFO ] downloading claude-usage-v3.zip …</text>
+    <text x="44" y="158" fill="#9ca3af">[INFO ] downloading claude-companion-v3.zip …</text>
   </g>
   <g opacity="0">
     <animate attributeName="opacity" from="0" to="1" begin="1.70s" dur="0.25s" fill="freeze"/>
@@ -24,7 +24,7 @@
   </g>
   <g opacity="0">
     <animate attributeName="opacity" from="0" to="1" begin="2.80s" dur="0.25s" fill="freeze"/>
-    <text x="44" y="254" fill="#9ca3af">claude usage widget</text>
+    <text x="44" y="254" fill="#9ca3af">claude companion</text>
   </g>
   <g opacity="0">
     <animate attributeName="opacity" from="0" to="1" begin="3.35s" dur="0.25s" fill="freeze"/>

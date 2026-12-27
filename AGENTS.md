@@ -1,7 +1,7 @@
 # AGENTS.md — Claude Companion
 
-Browser extension for Claude plan usage tracking, plus `claude-companion` —
-a local OpenAI-compatible proxy for free-tier LLM providers (Rust).
+Browser extension for Claude plan usage tracking, plus `claude-companion` — a
+local OpenAI-compatible proxy for free-tier LLM providers (Rust).
 
 ## Structure
 
@@ -44,9 +44,9 @@ make install      # install binary to ~/.local/bin
   `Cargo.toml` `[workspace.dependencies]`; loopback-only proxy, key material
   never in logs. Per-crate details live in each crate's `AGENTS.md`.
 - Extension host permissions stay scoped to `claude.ai` / `*.claude.ai`.
-- Release asset names `claude-usage-v{2,3}.{zip,xpi,crx}` are a contract shared
-  by the extension Makefile, `scripts/install*.sh`, and the landing downloads
-  page.
+- Release asset names `claude-companion-v{2,3}.{zip,xpi,crx}` are a contract
+  shared by the extension Makefile, `scripts/install*.sh`, and the landing
+  downloads page.
 - Per-package conventions live in each package's `AGENTS.md`.
 
 ## Validation

@@ -1,10 +1,10 @@
 import SwiftUI
 
 @main
-struct ClaudeUsageApp: App {
+struct ClaudeCompanionApp: App {
     var body: some Scene {
         Settings {
-            Text("Claude Usage is enabled in Safari → Settings → Extensions.")
+            Text("Claude Companion is enabled in Safari → Settings → Extensions.")
                 .padding()
         }
     }

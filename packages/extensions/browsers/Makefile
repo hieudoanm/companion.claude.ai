@@ -1,6 +1,6 @@
 .PHONY: lint package build zip xpi crx safari clean
 
-EXTENSION_NAME := claude-usage
+EXTENSION_NAME := claude-companion
 SOURCE_DIR_V2 := ./dist/v2
 SOURCE_DIR_V3 := ./dist/v3
 ARTIFACTS_DIR := $(CURDIR)/download
@@ -32,6 +32,7 @@ build: zip xpi crx
 zip:
 	mkdir -p $(ARTIFACTS_DIR_V2)
 	mkdir -p $(ARTIFACTS_DIR_V3)
+	rm -f $(ZIP_FILE_V2) $(ZIP_FILE_V3)
 	cd $(SOURCE_DIR_V2) && zip -r $(ZIP_FILE_V2) .
 	cd $(SOURCE_DIR_V3) && zip -r $(ZIP_FILE_V3) .
 
@@ -60,20 +61,20 @@ crx:
 # regenerate safari/*.xcodeproj). Set SAFARI_IDENTITY to a signing identity
 # for a signed build; default is ad-hoc.
 SAFARI_DIR := safari
-SAFARI_APP := Claude Usage
+SAFARI_APP := Claude Companion
 SAFARI_IDENTITY ?= -
 
 safari:
 	@test -d $(SOURCE_DIR_V3) || pnpm build
 	rsync -a --delete --exclude .gitkeep $(SOURCE_DIR_V3)/ $(SAFARI_DIR)/Resources/
-	xcodebuild -project $(SAFARI_DIR)/ClaudeUsage.xcodeproj \
-		-scheme ClaudeUsage -configuration Release \
+	xcodebuild -project $(SAFARI_DIR)/ClaudeCompanion.xcodeproj \
+		-scheme ClaudeCompanion -configuration Release \
 		-derivedDataPath $(SAFARI_DIR)/build/dd \
 		CODE_SIGN_IDENTITY="$(SAFARI_IDENTITY)" build
 	mkdir -p $(ARTIFACTS_DIR)
-	rm -f $(ARTIFACTS_DIR)/claude-usage-safari.zip
+	rm -f $(ARTIFACTS_DIR)/claude-companion-safari.zip
 	cd "$(SAFARI_DIR)/build/dd/Build/Products/Release" && \
-		zip -r -y $(ARTIFACTS_DIR)/claude-usage-safari.zip "$(SAFARI_APP).app"
+		zip -r -y $(ARTIFACTS_DIR)/claude-companion-safari.zip "$(SAFARI_APP).app"
 
 clean:
 	rm -rf $(ARTIFACTS_DIR)

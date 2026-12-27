@@ -17,9 +17,9 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "FCD643E83F9907C0D1AFF05E"
-               BuildableName = "ClaudeUsage.app"
-               BlueprintName = "ClaudeUsage"
-               ReferencedContainer = "container:ClaudeUsage.xcodeproj">
+               BuildableName = "ClaudeCompanion.app"
+               BlueprintName = "ClaudeCompanion"
+               ReferencedContainer = "container:ClaudeCompanion.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
          <BuildActionEntry
@@ -31,9 +31,9 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "42CD0260B53A288BD74E8626"
-               BuildableName = "ClaudeUsageExtension.appex"
-               BlueprintName = "ClaudeUsageExtension"
-               ReferencedContainer = "container:ClaudeUsage.xcodeproj">
+               BuildableName = "ClaudeCompanionExtension.appex"
+               BlueprintName = "ClaudeCompanionExtension"
+               ReferencedContainer = "container:ClaudeCompanion.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
       </BuildActionEntries>
@@ -48,9 +48,9 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "FCD643E83F9907C0D1AFF05E"
-            BuildableName = "ClaudeUsage.app"
-            BlueprintName = "ClaudeUsage"
-            ReferencedContainer = "container:ClaudeUsage.xcodeproj">
+            BuildableName = "ClaudeCompanion.app"
+            BlueprintName = "ClaudeCompanion"
+            ReferencedContainer = "container:ClaudeCompanion.xcodeproj">
          </BuildableReference>
       </MacroExpansion>
       <Testables>
@@ -71,9 +71,9 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "FCD643E83F9907C0D1AFF05E"
-            BuildableName = "ClaudeUsage.app"
-            BlueprintName = "ClaudeUsage"
-            ReferencedContainer = "container:ClaudeUsage.xcodeproj">
+            BuildableName = "ClaudeCompanion.app"
+            BlueprintName = "ClaudeCompanion"
+            ReferencedContainer = "container:ClaudeCompanion.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </LaunchAction>
@@ -88,9 +88,9 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "FCD643E83F9907C0D1AFF05E"
-            BuildableName = "ClaudeUsage.app"
-            BlueprintName = "ClaudeUsage"
-            ReferencedContainer = "container:ClaudeUsage.xcodeproj">
+            BuildableName = "ClaudeCompanion.app"
+            BlueprintName = "ClaudeCompanion"
+            ReferencedContainer = "container:ClaudeCompanion.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </ProfileAction>

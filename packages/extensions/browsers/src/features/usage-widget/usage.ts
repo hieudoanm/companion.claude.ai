@@ -1,4 +1,4 @@
-import type { UsageData, UsageWindow } from '../../shared/messages';
+import type { UsageData, UsageWindow } from '@/shared/messages';
 
 export type FetchLike = (
   input: string,

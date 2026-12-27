@@ -2,7 +2,7 @@ import SafariServices
 import os.log
 
 private let logger = Logger(
-    subsystem: "com.hieudoan.claude-usage.extension",
+    subsystem: "com.hieudoan.claude-companion.extension",
     category: "SafariWebExtensionHandler"
 )
 
