@@ -10,7 +10,7 @@ vi.mock('next/navigation', () => ({
 }));
 
 async function renderPage(
-  page: (props: never) => unknown,
+  page: unknown,
   props: Record<string, unknown>
 ): Promise<string> {
   const result = await (page as (p: unknown) => unknown)(props);
