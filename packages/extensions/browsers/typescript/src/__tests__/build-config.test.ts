@@ -21,15 +21,14 @@ describe('build packaging configuration', () => {
     }
   });
 
-  it('runs webpack and artifact packaging directly in the build script', () => {
+  it('delegates the build to the Makefile, which runs webpack', () => {
     const packageJson = JSON.parse(readPackageFile('package.json')) as {
       scripts: Record<string, string | undefined>;
     };
+    const makefile = readPackageFile('Makefile');
 
-    expect(packageJson.scripts.build).toContain(
-      'webpack --config webpack.config.ts'
-    );
-    expect(packageJson.scripts.build).toContain('make build');
+    expect(packageJson.scripts.build).toBe('make build');
+    expect(makefile).toContain('pnpm exec webpack --config webpack.config.ts');
     expect(packageJson.scripts.prebuild).toBeUndefined();
     expect(packageJson.scripts.postbuild).toBeUndefined();
   });
@@ -37,7 +36,9 @@ describe('build packaging configuration', () => {
   it('recreates zip artifacts instead of updating stale archives', () => {
     const makefile = readPackageFile('Makefile');
 
-    expect(makefile).toContain('rm -f $(ZIP_FILE_V2) $(ZIP_FILE_V3)');
+    expect(makefile).toContain(
+      'rm -f $(ARTIFACTS_V2)/$(NAME).zip $(ARTIFACTS_V3)/$(NAME).zip'
+    );
   });
 
   it('configures the src import alias consistently across tooling', () => {
@@ -66,7 +67,7 @@ describe('build packaging configuration', () => {
 
   it('uses the Claude Companion product and artifact names', () => {
     const makefile = readPackageFile('Makefile');
-    expect(makefile).toContain('EXTENSION_NAME := claude-companion');
+    expect(makefile).toContain('NAME = claude-companion');
 
     for (const version of ['v2', 'v3']) {
       const manifest = JSON.parse(

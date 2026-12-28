@@ -18,12 +18,14 @@ same-origin usage API.
 
 ```bash
 pnpm install
-pnpm typecheck
-pnpm test           # vitest + v8 coverage; 80% thresholds
-pnpm build          # → dist/v2 + dist/v3, then packages artifacts
-make lint           # web-ext lint both builds
-make zip xpi crx    # → download/ artifacts
+make build          # webpack → typescript/dist/v2 + dist/v3
+make package        # + zip/xpi/crx → download/v{2,3}/
+make web-ext-lint   # web-ext lint both builds
+make safari         # macOS: package the Swift/Safari wrapper
 ```
 
-Load `dist/v3` unpacked via `chrome://extensions`, or install the packaged
-`.zip` / `.xpi` / `.crx` from `download/`.
+TypeScript package commands inside `typescript/`: `pnpm typecheck`,
+`pnpm test` (vitest + v8 coverage; 80% thresholds), `pnpm lint:check`.
+
+Load `typescript/dist/v3` unpacked via `chrome://extensions`, or install the
+packaged `.zip` / `.xpi` / `.crx` from `download/`.

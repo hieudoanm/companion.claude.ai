@@ -42,19 +42,19 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Typecheck
-        working-directory: packages/extensions/browsers
+        working-directory: packages/extensions/browsers/typescript
         run: pnpm typecheck
 
       - name: Lint
-        working-directory: packages/extensions/browsers
+        working-directory: packages/extensions/browsers/typescript
         run: pnpm lint:check
 
       - name: Format check
-        working-directory: packages/extensions/browsers
+        working-directory: packages/extensions/browsers/typescript
         run: pnpm format:check
 
       - name: Test
-        working-directory: packages/extensions/browsers
+        working-directory: packages/extensions/browsers/typescript
         run: pnpm test
 
   extension-build:
@@ -80,10 +80,13 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Build extension (webpack + zip/xpi/crx)
-        working-directory: packages/extensions/browsers
-        run: pnpm build
+      - name: Build extension (webpack)
+        working-directory: packages/extensions/browsers/typescript
+        run: make build
 
+      - name: Package extension artifacts (zip/xpi/crx)
+        working-directory: packages/extensions/browsers/typescript
+        run: make zip xpi crx
 
       # Rename to claude-companion-v{2,3}.<ext> — the names the landing
       # downloads page and scripts/install.sh expect on the release.
@@ -126,9 +129,9 @@ jobs:
           cache-dependency-path: pnpm-lock.yaml
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
-      - name: Build extension (webpack + zip/xpi/crx)
-        working-directory: packages/extensions/browsers
-        run: pnpm build
+      - name: Package extension artifacts
+        working-directory: packages/extensions/browsers/typescript
+        run: make package
       - name: Package Safari extension
         working-directory: packages/extensions/browsers
         run: make safari

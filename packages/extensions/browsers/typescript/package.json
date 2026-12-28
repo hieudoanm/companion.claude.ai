@@ -22,17 +22,16 @@
     "node": "26.15.1"
   },
   "scripts": {
-    "clean": "rimraf dist && rimraf download",
-    "build": "pnpm run lint && pnpm run format && webpack --config webpack.config.ts && make build",
-    "package": "pnpm build",
+    "clean": "make clean",
+    "build": "make build",
+    "package": "make package",
     "typecheck": "tsc --noEmit",
     "test": "vitest run --coverage",
     "test:coverage": "vitest run --coverage",
     "lint": "eslint \"{src,apps,libs,test}/**/*.ts\" --fix",
     "lint:check": "eslint \"{src,apps,libs,test}/**/*.ts\"",
     "format": "prettier --cache --write .",
-    "format:check": "prettier --cache --check .",
-    "safari": "make safari"
+    "format:check": "prettier --cache --check ."
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
