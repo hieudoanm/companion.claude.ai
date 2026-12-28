@@ -5,9 +5,23 @@ permissions:
 
 'on':
   push:
+    paths:
+      - '.github/workflows/ci-cli.yaml'
+      - '.ovm.toml'
+      - crates/**
+      - Cargo.toml
+      - Cargo.lock
+      - rust-toolchain.toml
     branches:
       - master
   pull_request:
+    paths:
+      - '.github/workflows/ci-cli.yaml'
+      - '.ovm.toml'
+      - crates/**
+      - Cargo.toml
+      - Cargo.lock
+      - rust-toolchain.toml
     branches:
       - master
   workflow_dispatch:

@@ -5,9 +5,23 @@ permissions:
 
 'on':
   push:
+    paths:
+      - '.github/workflows/ci-browsers-extensions.yaml'
+      - '.ovm.toml'
+      - pnpm-lock.yaml
+      - pnpm-workspace.yaml
+      - turbo.json
+      - packages/extensions/browsers/**
     branches:
       - master
   pull_request:
+    paths:
+      - '.github/workflows/ci-browsers-extensions.yaml'
+      - '.ovm.toml'
+      - pnpm-lock.yaml
+      - pnpm-workspace.yaml
+      - turbo.json
+      - packages/extensions/browsers/**
     branches:
       - master
   workflow_dispatch:
