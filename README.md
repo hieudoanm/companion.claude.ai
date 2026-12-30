@@ -16,24 +16,6 @@ providers for Claude Code and OpenCode.
 | ---------------------------------------------------- | ----------------------------------------------------------- |
 | ![Landing](packages/landing/screenshots/00-home.png) | ![Downloads](packages/landing/screenshots/01-downloads.png) |
 
-## Repository layout
-
-```text
-companion.claude.ai/
-├── crates/
-│   ├── claude-companion-core/  # lib: providers, keys, catalog, router, server,
-│   │                           #   anthropic.rs + responses.rs (API ⇄ Chat
-│   │                           #   Completions), agents/ (opencode, claude-code,
-│   │                           #   codex generators)
-│   └── claude-companion-cli/   # `claude-companion` binary (clap) + ratatui TUI
-├── packages/
-│   ├── extensions/
-│   │   └── browsers/  # Browser extension (MV2 + MV3) — usage widget on claude.ai
-│   └── landing/       # @claudeai/landing — Next.js static site → GitHub Pages
-├── scripts/           # install.sh / install-local.sh (extension + CLI)
-└── docs/              # product spec (00–12)
-```
-
 ## claude-companion CLI
 
 Local OpenAI-compatible proxy (`/v1/chat/completions`, `/v1/responses`) **and**
@@ -67,17 +49,6 @@ cargo build --workspace && cargo test --workspace   # CLI (see crates/*/AGENTS.m
 
 Load `packages/extensions/browsers/typescript/dist/v3` via `chrome://extensions`
 → Load unpacked, then open claude.ai — the usage widget appears top-right.
-
-## Validation
-
-```bash
-pnpm typecheck
-pnpm lint
-pnpm test
-pnpm build
-```
-
-Per-package conventions live in each package's `AGENTS.md`.
 
 ## License
 
