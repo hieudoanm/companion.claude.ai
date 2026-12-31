@@ -1,0 +1,37 @@
+name: Bug report
+description: Report incorrect behavior
+labels: ['bug']
+body:
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description:
+        What did you do, what did you expect, and what did you observe?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Minimal steps or commands that reproduce the behavior.
+      placeholder: |
+        1. ...
+        2. ...
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs, screenshots, or videos
+      description:
+        Paste terminal output or attach screenshots. Screen recordings are
+        especially useful for UI issues.
+      render: text
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: OS and version, application version or commit
+      placeholder: macOS 15.2, v0.1.0
