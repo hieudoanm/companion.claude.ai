@@ -1,9 +1,10 @@
 # packages/extensions — Claude Companion browser extension
 
-`@claudeai/browser` — browser extension for [claude.ai](https://claude.ai)
-showing plan usage (5-hour session and weekly windows) in a floating widget, fed
-by the same-origin usage API. TypeScript, MV3 (Chromium) + V2 (Firefox) from one
-sourcebase, webpack dual build, vitest. See `browsers/AGENTS.md` for details.
+`@companion.claude.ai/browser` — browser extension for
+[claude.ai](https://claude.ai) showing plan usage (5-hour session and weekly
+windows) in a floating widget, fed by the same-origin usage API. TypeScript, MV3
+(Chromium) + V2 (Firefox) from one sourcebase, webpack dual build, vitest. See
+`browsers/AGENTS.md` for details.
 
 ## Features
 

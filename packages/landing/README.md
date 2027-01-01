@@ -1,4 +1,4 @@
-# @claudeai/landing
+# @companion.claude.ai/landing
 
 Static landing site for
 [claude.ai](https://hieudoanm.github.io/companion.claude.ai/) — promotes the

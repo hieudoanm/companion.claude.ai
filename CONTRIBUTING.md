@@ -18,7 +18,7 @@ Run these before opening a PR — CI runs the same commands:
 pnpm typecheck
 pnpm lint
 pnpm test
-pnpm build            # or scoped: pnpm --filter @claudeai/browser build
+pnpm build            # or scoped: pnpm --filter @companion.claude.ai/browser build
 ```
 
 Git hooks (installed by `pnpm install` via `prepare`): `.husky/pre-commit` runs

@@ -1,6 +1,6 @@
 # 11 — Deployment
 
-- **Extension:** `pnpm --filter @claudeai/browser package` →
+- **Extension:** `pnpm --filter @companion.claude.ai/browser package` →
   `download/v{2,3}/claude-companion.{zip,xpi,crx}`; CI renames them to the
   release asset contract `claude-companion-v{2,3}.{zip,xpi,crx}` shared by
   `scripts/install*.sh` and the landing downloads page.

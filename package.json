@@ -1,5 +1,5 @@
 {
-  "name": "@claudeai/workspace",
+  "name": "@companion.claude.ai/workspace",
   "version": "0.0.1",
   "private": true,
   "description": "Claude tools: browser extension showing Claude plan usage",
@@ -18,11 +18,11 @@
     "typecheck": "turbo run typecheck",
     "format": "turbo run format",
     "format:check": "turbo run format:check",
-    "extension:build": "pnpm --filter @claudeai/browser build",
-    "extension:package": "pnpm --filter @claudeai/browser package",
+    "extension:build": "pnpm --filter @companion.claude.ai/browser build",
+    "extension:package": "pnpm --filter @companion.claude.ai/browser package",
     "prepare": "husky || true",
-    "landing:build": "pnpm --filter @claudeai/landing build",
-    "landing:dev": "pnpm --filter @claudeai/landing dev"
+    "landing:build": "pnpm --filter @companion.claude.ai/landing build",
+    "landing:dev": "pnpm --filter @companion.claude.ai/landing dev"
   },
   "devDependencies": {
     "@commitlint/cli": "21.3.0",

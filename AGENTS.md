@@ -26,8 +26,8 @@ companion.claude.ai/
 
 ```bash
 pnpm install
-pnpm --filter @claudeai/browser build    # extension → dist/v2 + dist/v3
-pnpm --filter @claudeai/browser package  # also produces download/*.zip + *.xpi + *.crx
+pnpm --filter @companion.claude.ai/browser build    # extension → dist/v2 + dist/v3
+pnpm --filter @companion.claude.ai/browser package  # also produces download/*.zip + *.xpi + *.crx
 
 cargo build --workspace                  # Rust workspace (crates/*)
 cargo test --workspace

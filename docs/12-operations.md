@@ -18,8 +18,8 @@
 
 ```bash
 pnpm install
-pnpm --filter @claudeai/browser build     # dist/v2 + dist/v3
-pnpm --filter @claudeai/browser package   # + download/*.zip|*.xpi|*.crx
+pnpm --filter @companion.claude.ai/browser build     # dist/v2 + dist/v3
+pnpm --filter @companion.claude.ai/browser package   # + download/*.zip|*.xpi|*.crx
 pnpm typecheck && pnpm lint && pnpm test && pnpm build
 ```
 

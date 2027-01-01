@@ -1,4 +1,4 @@
-# @claudeai/browser
+# @companion.claude.ai/browser
 
 Claude Companion browser extension — a floating widget on claude.ai that shows
 your plan usage (5-hour session and weekly windows) fetched live from the

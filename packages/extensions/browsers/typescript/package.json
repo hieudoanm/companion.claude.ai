@@ -1,5 +1,5 @@
 {
-  "name": "@claudeai/browser",
+  "name": "@companion.claude.ai/browser",
   "version": "0.0.1",
   "private": true,
   "description": "Claude Companion browser extension - floating widget on claude.ai showing plan usage (5-hour session and weekly windows) from the same-origin usage API.",
